@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "chesslearn",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  // The website itself (index.html) lives in ./public
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  // Online play: one lobby for matchmaking + one object per game
+  "durable_objects": {
+    "bindings": [
+      { "name": "LOBBY", "class_name": "Lobby" },
+      { "name": "GAME", "class_name": "Game" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lobby", "Game"] }],
+  // Your own address. Change it here if you want another subdomain.
+  "routes": [{ "pattern": "chesslearn.vecumniekukauss.com", "custom_domain": true }]
+}
