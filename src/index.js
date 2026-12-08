@@ -3,6 +3,7 @@
 //   /api/lobby          WebSocket: matchmaking by Elo and time control
 //   /api/game/<id>      WebSocket: one live game (moves checked on the server, clocks, resign, draw)
 //   /api/nick           nickname check (GET) and claim (POST) – every nickname is unique for all players
+//   /api/signup|signin|me|save|rename|signout   accounts: nickname + password, progress saved on the server
 import { DurableObject } from 'cloudflare:workers';
 import { Chess } from './engine.js';
 
@@ -21,7 +22,8 @@ export default {
       if (!/^[a-f0-9-]{36}$/.test(id)) return new Response('Bad game id', { status: 400 });
       return env.GAME.get(env.GAME.idFromName(id)).fetch(req);
     }
-    if (url.pathname === '/api/nick') return env.NAMES.get(env.NAMES.idFromName('names')).fetch(req);
+    if (['/api/nick', '/api/signup', '/api/signin', '/api/me', '/api/save', '/api/rename', '/api/signout'].includes(url.pathname))
+      return env.NAMES.get(env.NAMES.idFromName('names')).fetch(req);
     if (url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });
     return env.ASSETS.fetch(req);
   },
@@ -212,34 +214,112 @@ export class Game extends DurableObject {
   async webSocketError(ws) { return this.webSocketClose(ws); }
 }
 
-/* ---------- Names: one nickname = one player, across all devices and languages ---------- */
+/* ---------- Names + accounts: one nickname = one player, across all devices and languages ---------- */
 const nickKey = n => String(n || '').normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
 const json = (obj, status) => new Response(JSON.stringify(obj), { status: status || 200, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+const PBKDF2_ITER = 30000; // kept modest so sign-in fits the free plan's CPU limit; stored per user so it can be raised later
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function hashPassword(password, saltBytes, iter) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: saltBytes, iterations: iter }, key, 256));
+}
+const newToken = () => crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '');
+
 export class Names extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
-    ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS names (key TEXT PRIMARY KEY, nick TEXT, owner TEXT, ts INTEGER)');
+    const sql = ctx.storage.sql;
+    sql.exec('CREATE TABLE IF NOT EXISTS names (key TEXT PRIMARY KEY, nick TEXT, owner TEXT, ts INTEGER)');
+    sql.exec('CREATE TABLE IF NOT EXISTS users (key TEXT PRIMARY KEY, nick TEXT, pw TEXT, data TEXT, updated INTEGER, created INTEGER)');
+    sql.exec('CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, key TEXT, created INTEGER)');
+    sql.exec('CREATE TABLE IF NOT EXISTS fails (key TEXT PRIMARY KEY, n INTEGER, ts INTEGER)');
   }
-  ownerOf(key) { const r = this.ctx.storage.sql.exec('SELECT owner FROM names WHERE key = ?', key).toArray(); return r.length ? r[0].owner : null; }
+  row(q, ...a) { const r = this.ctx.storage.sql.exec(q, ...a).toArray(); return r[0] || null; }
+  exec(q, ...a) { this.ctx.storage.sql.exec(q, ...a); }
+  available(key, owner) {
+    if (!key || key.length > 20) return false;
+    if (this.row('SELECT key FROM users WHERE key = ?', key)) return false;
+    const n = this.row('SELECT owner FROM names WHERE key = ?', key);
+    return !n || (owner && n.owner === owner);
+  }
+  user(req) {
+    const tok = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+    if (!tok) return null;
+    const s = this.row('SELECT key FROM sessions WHERE token = ?', tok);
+    if (!s) return null;
+    const u = this.row('SELECT * FROM users WHERE key = ?', s.key);
+    return u ? Object.assign(u, { token: tok }) : null;
+  }
   async fetch(req) {
-    const url = new URL(req.url);
-    if (req.method === 'GET') {
-      const key = nickKey(url.searchParams.get('name')), owner = String(url.searchParams.get('owner') || '');
-      if (!key || key.length > 20) return json({ available: false });
-      const o = this.ownerOf(key);
-      return json({ available: !o || o === owner });
-    }
-    if (req.method === 'POST') {
-      let d; try { d = await req.json(); } catch (e) { return json({ error: 'bad json' }, 400); }
+    const url = new URL(req.url), p = url.pathname, now = Date.now();
+    let d = {};
+    if (req.method === 'POST' || req.method === 'PUT') { try { d = await req.json(); } catch (e) { return json({ error: 'bad json' }, 400); } }
+
+    if (p === '/api/nick' && req.method === 'GET')
+      return json({ available: this.available(nickKey(url.searchParams.get('name')), String(url.searchParams.get('owner') || '')) });
+
+    if (p === '/api/nick' && req.method === 'POST') { // device-only profiles reserve their nickname too
       const key = nickKey(d.name), owner = String(d.owner || '').slice(0, 64), nick = String(d.name || '').trim().slice(0, 20);
       if (!key || key.length > 20 || owner.length < 8) return json({ error: 'bad name' }, 400);
-      const o = this.ownerOf(key);
-      if (o && o !== owner) return json({ available: false }, 409);
-      this.ctx.storage.sql.exec('INSERT OR REPLACE INTO names (key, nick, owner, ts) VALUES (?, ?, ?, ?)', key, nick, owner, Date.now());
+      if (!this.available(key, owner)) return json({ available: false }, 409);
+      this.exec('INSERT OR REPLACE INTO names (key, nick, owner, ts) VALUES (?, ?, ?, ?)', key, nick, owner, now);
       const oldKey = nickKey(d.old);
-      if (oldKey && oldKey !== key) this.ctx.storage.sql.exec('DELETE FROM names WHERE key = ? AND owner = ?', oldKey, owner);
+      if (oldKey && oldKey !== key) this.exec('DELETE FROM names WHERE key = ? AND owner = ?', oldKey, owner);
       return json({ ok: true });
     }
-    return json({ error: 'method' }, 405);
+
+    if (p === '/api/signup') {
+      const nick = String(d.nick || '').trim().slice(0, 20), key = nickKey(nick), pw = String(d.password || '');
+      if (!key) return json({ error: 'nick' }, 400);
+      if (pw.length < 6 || pw.length > 200) return json({ error: 'password' }, 400);
+      if (!this.available(key, String(d.owner || ''))) return json({ error: 'taken' }, 409);
+      const salt = crypto.getRandomValues(new Uint8Array(16)), hash = await hashPassword(pw, salt, PBKDF2_ITER);
+      const data = JSON.stringify(d.data || {}).slice(0, 300000);
+      this.exec('INSERT INTO users (key, nick, pw, data, updated, created) VALUES (?, ?, ?, ?, ?, ?)', key, nick, `pbkdf2$${PBKDF2_ITER}$${b64(salt)}$${b64(hash)}`, data, now, now);
+      this.exec('DELETE FROM names WHERE key = ?', key);
+      const token = newToken(); this.exec('INSERT INTO sessions (token, key, created) VALUES (?, ?, ?)', token, key, now);
+      return json({ token, nick, updated: now });
+    }
+
+    if (p === '/api/signin') {
+      const key = nickKey(d.nick), pw = String(d.password || '');
+      const f = this.row('SELECT n, ts FROM fails WHERE key = ?', key);
+      if (f && f.n >= 8 && now - f.ts < 10 * 60000) return json({ error: 'locked' }, 429); // too many wrong passwords: wait 10 min
+      const u = key && this.row('SELECT * FROM users WHERE key = ?', key);
+      let ok = false;
+      if (u) {
+        const [, iter, salt, hash] = u.pw.split('$');
+        const got = await hashPassword(pw, unb64(salt), +iter), want = unb64(hash);
+        ok = got.length === want.length && crypto.subtle.timingSafeEqual(got, want);
+      }
+      if (!ok) { this.exec('INSERT INTO fails (key, n, ts) VALUES (?, 1, ?) ON CONFLICT(key) DO UPDATE SET n = CASE WHEN ? - ts > 600000 THEN 1 ELSE n + 1 END, ts = ?', key || '-', now, now, now); return json({ error: 'wrong' }, 401); }
+      this.exec('DELETE FROM fails WHERE key = ?', key);
+      const token = newToken(); this.exec('INSERT INTO sessions (token, key, created) VALUES (?, ?, ?)', token, key, now);
+      return json({ token, nick: u.nick, data: JSON.parse(u.data || '{}'), updated: u.updated });
+    }
+
+    const u = this.user(req);
+    if (!u) return json({ error: 'auth' }, 401);
+    if (p === '/api/me') return json({ nick: u.nick, data: JSON.parse(u.data || '{}'), updated: u.updated });
+    if (p === '/api/save') {
+      const data = JSON.stringify(d.data || {});
+      if (data.length > 300000) return json({ error: 'too big' }, 413);
+      this.exec('UPDATE users SET data = ?, updated = ? WHERE key = ?', data, now, u.key);
+      return json({ ok: true, updated: now });
+    }
+    if (p === '/api/rename') {
+      const nick = String(d.nick || '').trim().slice(0, 20), key = nickKey(nick);
+      if (!key) return json({ error: 'nick' }, 400);
+      if (key !== u.key && !this.available(key, '')) return json({ error: 'taken' }, 409);
+      if (key !== u.key) {
+        this.exec('INSERT INTO users (key, nick, pw, data, updated, created) VALUES (?, ?, ?, ?, ?, ?)', key, nick, u.pw, u.data, now, u.created);
+        this.exec('DELETE FROM users WHERE key = ?', u.key);
+        this.exec('UPDATE sessions SET key = ? WHERE key = ?', key, u.key);
+      } else this.exec('UPDATE users SET nick = ? WHERE key = ?', nick, key);
+      return json({ ok: true, nick });
+    }
+    if (p === '/api/signout') { this.exec('DELETE FROM sessions WHERE token = ?', u.token); return json({ ok: true }); }
+    return json({ error: 'not found' }, 404);
   }
 }
