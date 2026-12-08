@@ -464,6 +464,8 @@ main{flex:1;min-width:0;padding:22px;display:flex;justify-content:center}
 .drawp{background:#21201d;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;border-left:4px solid #ffc800}
 a.btn{text-decoration:none;color:#fff}
 .unitbanner{margin-bottom:52px}
+.nickst.wait{background:#45423e}
+.nickst.wait .spin{width:16px;height:16px;border-width:3px}
 
 </style>
 </head>
@@ -1411,7 +1413,8 @@ const KEY = 'chesslearn.v3';
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const dayDiff = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
 const PKEY = 'chesslearn.profiles';
-const freshState = () => ({ unitsV:3, eloFixed:1, nick:'', lang:null, level:null, coach:null, elo:null, eloHist:[], wins:0, losses:0, draws:0, games:0, unlocked:false,
+const newPid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+const freshState = () => ({ pid: newPid(), unitsV:3, eloFixed:1, nick:'', lang:null, level:null, coach:null, elo:null, eloHist:[], wins:0, losses:0, draws:0, games:0, unlocked:false,
   xp:0, xpDays:{}, streak:0, bestStreak:0, lastDay:null, hearts:MAX_HEARTS, heartsTs:Date.now(), done:{}, lessons:0, goal:20, startUnit:0 });
 let DB = { list:{}, current:null, lastLang:null };
 try { DB = Object.assign(DB, JSON.parse(localStorage.getItem(PKEY) || '{}')); } catch (e) {}
@@ -1422,7 +1425,7 @@ if (!Object.keys(DB.list).length) { // bring over a profile saved by an earlier 
   } catch (e) {}
 }
 // Elo always starts at 200; profiles that never played a rated game are reset to it
-for (const id in DB.list) { const p = DB.list[id]; if (!p.games && !p.eloFixed) { p.elo = 200; p.eloHist = [200]; } p.eloFixed = 1; if (p.unitsV === 2) { p.startUnit = Lessons.LEVEL_UNIT[p.level || 0]; p.unitsV = 3; } if (p.unitsV !== 2 && p.unitsV !== 3) { // lesson path got new units: move finished lessons to their new place
+for (const id in DB.list) { const p = DB.list[id]; if (!p.pid) p.pid = newPid(); if (!p.games && !p.eloFixed) { p.elo = 200; p.eloHist = [200]; } p.eloFixed = 1; if (p.unitsV === 2) { p.startUnit = Lessons.LEVEL_UNIT[p.level || 0]; p.unitsV = 3; } if (p.unitsV !== 2 && p.unitsV !== 3) { // lesson path got new units: move finished lessons to their new place
     const map = k => k <= 1 ? 0 : k <= 3 ? 1 : k === 4 ? 2 : k === 5 ? 3 : k <= 11 ? k - 2 : k <= 16 ? k + 3 : k + 8, nd = {};
     for (const k in (p.done || {})) if (p.done[k]) nd[map(+k)] = true;
     p.done = nd; p.startUnit = Lessons.LEVEL_UNIT[p.level || 0]; p.unitsV = 3; } }
@@ -1453,12 +1456,48 @@ function heartsNow() {
 const minsToHeart = () => Math.max(1, Math.ceil((REGEN_MS - (Date.now() - S.heartsTs)) / 60000));
 const root = document.getElementById('root');
 const nickTaken = name => { const n = name.trim().toLowerCase(); return !!n && Object.keys(DB.list).some(id => id !== DB.current && (DB.list[id].nick || '').trim().toLowerCase() === n); };
-const nickIcon = name => !name.trim() ? '' : nickTaken(name)
-  ? `<span class="nickst bad" title="${esc(t('nickTaken'))}">${svgIcon(P.x, 22)}</span><span class="nickmsg bad">${esc(t('nickTaken'))}</span>`
-  : `<span class="nickst ok" title="${esc(t('nickFree'))}">${svgIcon(P.check, 22)}</span><span class="nickmsg ok">${esc(t('nickFree'))}</span>`;
+// Nicknames are unique for everyone: checked against this browser's profiles and, on the real site, against the server
+const nickCache = {};
+const nickKey = n => String(n || '').normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
+const nickHTML = st => st === 'ok' ? `<span class="nickst ok" title="${esc(t('nickFree'))}">${svgIcon(P.check, 22)}</span><span class="nickmsg ok">${esc(t('nickFree'))}</span>`
+  : st === 'bad' ? `<span class="nickst bad" title="${esc(t('nickTaken'))}">${svgIcon(P.x, 22)}</span><span class="nickmsg bad">${esc(t('nickTaken'))}</span>`
+  : st === 'wait' ? `<span class="nickst wait"><span class="spin"></span></span>` : '';
+async function nickRemote(name) {
+  const k = nickKey(name);
+  try { const r = await fetch('/api/nick?name=' + encodeURIComponent(name.trim()) + '&owner=' + encodeURIComponent(S.pid)); const j = await r.json(); return (nickCache[k] = !!j.available); }
+  catch (e) { return true; }
+}
+async function claimNick(name, old) {
+  if (!ONLINE_OK) return true;
+  try {
+    const r = await fetch('/api/nick', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, owner: S.pid, old: old || '' }) });
+    if (r.status === 409) { nickCache[nickKey(name)] = false; return false; }
+    if (r.ok) { nickCache[nickKey(name)] = true; S.nickClaimed = nickKey(name); }
+    return true;
+  } catch (e) { return true; }
+}
 function wireNick(inp, statusEl, btn) {
-  const upd = () => { statusEl.innerHTML = nickIcon(inp.value); if (btn) btn.disabled = !inp.value.trim() || nickTaken(inp.value); };
+  let seq = 0;
+  const show = st => { statusEl.innerHTML = nickHTML(st); if (btn) btn.disabled = st !== 'ok'; };
+  const upd = () => {
+    const v = inp.value, my = ++seq; clearTimeout(inp._t);
+    if (!v.trim()) return show('');
+    if (nickTaken(v)) return show('bad');
+    if (!ONLINE_OK || nickKey(v) === nickKey(S.nick)) return show('ok');
+    show('wait');
+    inp._t = setTimeout(async () => { const a = await nickRemote(v); if (my === seq) show(a ? 'ok' : 'bad'); }, 300);
+  };
   inp.addEventListener('input', upd); upd();
+  return upd;
+}
+// Save a nickname after checking it is still free; returns false (and shows the red X) if someone took it
+async function saveNick(v, statusEl, btn) {
+  const name = v.trim().slice(0, 20);
+  if (!name || nickTaken(name)) return false;
+  if (btn) btn.disabled = true;
+  const ok = await claimNick(name, S.nickClaimed && S.nick);
+  if (!ok) { if (statusEl) statusEl.innerHTML = nickHTML('bad'); return false; }
+  S.nick = name; save(); return true;
 }
 const newSurvey = step => ({ step, level: S.level, coach: null, list: randomCoaches(), eloText: S.elo ? String(S.elo) : '', nick: S.nick || '' });
 let survey = newSurvey(S.coach ? -1 : Object.keys(DB.list).length ? 'pick' : 0);
@@ -1609,7 +1648,13 @@ function renderSurvey() {
     if (b.dataset.level !== undefined) survey.level = +b.dataset.level;
     else if (b.dataset.coach !== undefined) survey.coach = +b.dataset.coach;
     else if (b.dataset.act === 'back') survey.step--;
-    else if (b.dataset.act === 'next') { if (survey.step === 1) { if (!survey.nick.trim() || nickTaken(survey.nick)) return; S.nick = survey.nick.trim().slice(0, 20); save(); if (S.coach && S.level !== null) { survey.step = -1; return render(); } } survey.step++; }
+    else if (b.dataset.act === 'next') {
+      if (survey.step === 1) {
+        saveNick(survey.nick, document.getElementById('nickSt'), b).then(ok => { if (!ok) return; if (S.coach && S.level !== null) { survey.step = -1; return render(); } survey.step = 2; renderSurvey(); });
+        return;
+      }
+      survey.step++;
+    }
     else if (b.dataset.act === 'shuffle') { survey.list = randomCoaches(); survey.coach = null; }
     else if (b.dataset.act === 'start') {
       const typed = parseInt(survey.eloText, 10);
@@ -2663,7 +2708,7 @@ function renderProfile(v) {
     const inp = document.getElementById('pnin'); inp.focus(); inp.select();
     const btn = document.getElementById('pedit'); btn.classList.add('primary'); btn.innerHTML = esc(t('saveL'));
     wireNick(inp, document.getElementById('pnst'), btn);
-    const commit = () => { const v2 = inp.value.trim().slice(0, 20); if (!v2 || nickTaken(v2)) return; S.nick = v2; save(); render(); };
+    const commit = () => saveNick(inp.value, document.getElementById('pnst'), btn).then(ok => { if (ok) render(); });
     btn.onclick = commit; inp.onkeydown = e => { if (e.key === 'Enter') commit(); if (e.key === 'Escape') render(); };
   };
 }
@@ -2680,12 +2725,15 @@ function renderSettings(v) {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.lang) { if (document.querySelector('.picktoast')) return; pickLanguage(b.dataset.lang, b, () => { S.lang = b.dataset.lang; save(); render(); }); }
     else if (b.dataset.goal) { S.goal = +b.dataset.goal; save(); render(); }
-    else if (b.dataset.act === 'nick') { const v2 = document.getElementById('snick').value.trim().slice(0, 20); if (v2 && !nickTaken(v2)) { S.nick = v2; save(); render(); } }
+    else if (b.dataset.act === 'nick') { saveNick(document.getElementById('snick').value, document.getElementById('snst'), b).then(ok => { if (ok) render(); }); }
     else if (b.dataset.level !== undefined) { S.level = +b.dataset.level; S.startUnit = Lessons.LEVEL_UNIT[S.level]; save(); game.state = null; render(); }
     else if (b.dataset.act === 'restart') { survey = newSurvey(0); S.coach = null; save(); render(); }
   };
 }
 
+if (ONLINE_OK && S.coach && S.nick && S.nickClaimed !== nickKey(S.nick)) {
+  claimNick(S.nick).then(ok => { if (ok) return save(); survey = newSurvey(1); survey.nick = S.nick; S.nick = ''; save(); render(); });
+}
 window.__CL_TEST__ && (window.__CL = { get O() { return O; }, get D() { return D; }, startDrill, game, Chess, Lessons, get L() { return L; }, applyGameMove, renderGamePanel, startLesson, startReview, S });
 render();
 }
