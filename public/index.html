@@ -466,6 +466,41 @@ a.btn{text-decoration:none;color:#fff}
 .unitbanner{margin-bottom:52px}
 .nickst.wait{background:#45423e}
 .nickst.wait .spin{width:16px;height:16px;border-width:3px}
+/* ===== Landing + accounts ===== */
+.land{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 max(4vw,16px) 40px}
+.lhdr{width:100%;max-width:1180px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;flex-wrap:wrap}
+.lhdr-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.langbtn{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:#262421;font-weight:700;min-height:40px}
+.langbtn:hover{background:#3c3a38}
+.langbtn img{height:16px;width:auto;border-radius:2px}
+.hero{width:100%;max-width:1180px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(20px,5vw,60px) 0}
+.htext h1{font-size:clamp(36px,5.2vw,60px);line-height:1.04;margin:0 0 16px;letter-spacing:-1px;text-wrap:balance}
+.htext p{font-size:18px;color:var(--muted);font-weight:500;margin:0 0 26px;max-width:520px;line-height:1.5}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.hbtns .btn{width:auto;flex:1;min-width:200px}
+.linkbtn{color:#8fc45a;font-weight:800;padding:6px 0;text-align:left;display:block}
+.linkbtn:hover{text-decoration:underline}
+.hboard{position:relative}
+.hboard .mini{border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.45);max-width:520px;margin-left:auto}
+.hcoach{position:absolute;left:-10px;bottom:-46px;display:flex;align-items:center;gap:10px;max-width:80%}
+.hcoach .bubble{font-size:15px;padding:10px 14px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.feats{width:100%;max-width:1180px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.feat{background:var(--panel);border-radius:14px;padding:18px;display:flex;align-items:center;gap:14px;font-size:17px;border:2px solid #3a3835}
+.devprofs{width:100%;max-width:1180px;margin-top:30px}
+.devprofs h3{margin:0 0 12px;color:var(--muted)}
+.authcard{width:min(560px,100%)!important;display:flex;flex-direction:column;gap:10px}
+.authcard form{display:flex;flex-direction:column;gap:8px}
+.authcard label{font-weight:800;font-size:15px;margin-top:6px}
+.authcard input{width:100%;font-size:18px;padding:12px 14px;border-radius:10px;border:2px solid #4b4847;background:#312e2b;font-weight:700;min-height:48px}
+.authcard input:focus{border-color:var(--green);outline:none}
+.authcard .btn.big{margin-top:10px}
+.pwbox{position:relative}
+.pwbox input{padding-right:54px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#bab9b8}
+.eye:hover{background:#3c3a38;color:#fff}
+.autherr{background:#4a2321;color:#ffb3ad;border-radius:8px;padding:10px 12px;font-size:15px}
+.accok{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:17px}
+@media (max-width:860px){ .hero{grid-template-columns:minmax(0,1fr)} .hboard .mini{margin:0 auto} .hcoach{left:0} .feats{grid-template-columns:minmax(0,1fr)} .hbtns .btn{min-width:0} }
 
 </style>
 </head>
@@ -1391,6 +1426,22 @@ ru:{aborted:"Игра отменена – первый ход не сделан
 };
 for (const k in T5) Object.assign(T[k], T5[k]);
 
+const T6 = {
+lv:{heroTitle:"Spēlē šahu, bet tev jāmācās!",heroSub:"Mācies ar savu treneri, risini uzdevumus no īstām partijām un spēlē online pret cilvēkiem.",signUp:"Reģistrēties",signIn:"Pieslēgties",password:"Parole",pwHint:"Vismaz 6 simboli",showPw:"Rādīt paroli",hidePw:"Slēpt paroli",createAcc:"Izveidot kontu",haveAcc:"Jau ir konts? Pieslēdzies",noAcc:"Nav konta? Reģistrējies",wrongLogin:"Nepareizs segvārds vai parole.",tooMany:"Pārāk daudz mēģinājumu. Pamēģini pēc 10 minūtēm.",guest:"Turpināt bez konta",guestNote:"Bez konta progress glabājas tikai šajā ierīcē.",accountsOnlySite:"Konti darbojas vietnē {url}.",onDevice:"Šajā ierīcē",netErr:"Nevar sazināties ar serveri. Mēģini vēlreiz.",syncNote:"Viss tiek saglabāts tavā kontā – pieslēdzies no jebkuras ierīces.",account:"Konts",feat1:"Nodarbības soli pa solim",feat2:"Uzdevumi no īstām partijām",feat3:"Online spēles pēc Elo"},
+en:{heroTitle:"Play chess, but you need to learn!",heroSub:"Learn with your own coach, solve puzzles from real games and play real people online.",signUp:"Sign up",signIn:"Sign in",password:"Password",pwHint:"At least 6 characters",showPw:"Show password",hidePw:"Hide password",createAcc:"Create account",haveAcc:"Already have an account? Sign in",noAcc:"No account? Sign up",wrongLogin:"Wrong nickname or password.",tooMany:"Too many attempts. Try again in 10 minutes.",guest:"Continue without an account",guestNote:"Without an account, progress is saved on this device only.",accountsOnlySite:"Accounts work on {url}.",onDevice:"On this device",netErr:"Can't reach the server. Please try again.",syncNote:"Everything is saved to your account – sign in from any device.",account:"Account",feat1:"Step-by-step lessons",feat2:"Puzzles from real games",feat3:"Online games by Elo"},
+fr:{heroTitle:"Jouez aux échecs, mais il faut apprendre !",heroSub:"Apprenez avec votre entraîneur, résolvez des problèmes tirés de vraies parties et jouez en ligne contre de vraies personnes.",signUp:"S'inscrire",signIn:"Se connecter",password:"Mot de passe",pwHint:"Au moins 6 caractères",showPw:"Afficher le mot de passe",hidePw:"Masquer le mot de passe",createAcc:"Créer un compte",haveAcc:"Déjà un compte ? Connectez-vous",noAcc:"Pas de compte ? Inscrivez-vous",wrongLogin:"Pseudo ou mot de passe incorrect.",tooMany:"Trop de tentatives. Réessayez dans 10 minutes.",guest:"Continuer sans compte",guestNote:"Sans compte, la progression n'est enregistrée que sur cet appareil.",accountsOnlySite:"Les comptes fonctionnent sur {url}.",onDevice:"Sur cet appareil",netErr:"Impossible de joindre le serveur. Réessayez.",syncNote:"Tout est enregistré dans votre compte – connectez-vous depuis n'importe quel appareil.",account:"Compte",feat1:"Leçons pas à pas",feat2:"Problèmes de vraies parties",feat3:"Parties en ligne selon l'Elo"},
+de:{heroTitle:"Spiel Schach – aber du musst lernen!",heroSub:"Lerne mit deinem eigenen Trainer, löse Aufgaben aus echten Partien und spiel online gegen echte Menschen.",signUp:"Registrieren",signIn:"Anmelden",password:"Passwort",pwHint:"Mindestens 6 Zeichen",showPw:"Passwort anzeigen",hidePw:"Passwort verbergen",createAcc:"Konto erstellen",haveAcc:"Schon ein Konto? Anmelden",noAcc:"Kein Konto? Registrieren",wrongLogin:"Falscher Spitzname oder falsches Passwort.",tooMany:"Zu viele Versuche. Versuch es in 10 Minuten erneut.",guest:"Ohne Konto weiter",guestNote:"Ohne Konto wird der Fortschritt nur auf diesem Gerät gespeichert.",accountsOnlySite:"Konten funktionieren auf {url}.",onDevice:"Auf diesem Gerät",netErr:"Server nicht erreichbar. Bitte erneut versuchen.",syncNote:"Alles wird in deinem Konto gespeichert – melde dich auf jedem Gerät an.",account:"Konto",feat1:"Lektionen Schritt für Schritt",feat2:"Aufgaben aus echten Partien",feat3:"Online-Partien nach Elo"},
+es:{heroTitle:"Juega al ajedrez, ¡pero tienes que aprender!",heroSub:"Aprende con tu propio entrenador, resuelve problemas de partidas reales y juega en línea contra personas reales.",signUp:"Registrarse",signIn:"Iniciar sesión",password:"Contraseña",pwHint:"Al menos 6 caracteres",showPw:"Mostrar contraseña",hidePw:"Ocultar contraseña",createAcc:"Crear cuenta",haveAcc:"¿Ya tienes cuenta? Inicia sesión",noAcc:"¿No tienes cuenta? Regístrate",wrongLogin:"Apodo o contraseña incorrectos.",tooMany:"Demasiados intentos. Vuelve a intentarlo en 10 minutos.",guest:"Continuar sin cuenta",guestNote:"Sin cuenta, el progreso solo se guarda en este dispositivo.",accountsOnlySite:"Las cuentas funcionan en {url}.",onDevice:"En este dispositivo",netErr:"No se puede conectar con el servidor. Inténtalo de nuevo.",syncNote:"Todo se guarda en tu cuenta: inicia sesión desde cualquier dispositivo.",account:"Cuenta",feat1:"Lecciones paso a paso",feat2:"Problemas de partidas reales",feat3:"Partidas en línea por Elo"},
+it:{heroTitle:"Gioca a scacchi, ma devi imparare!",heroSub:"Impara con il tuo allenatore, risolvi problemi da partite vere e gioca online contro persone vere.",signUp:"Registrati",signIn:"Accedi",password:"Password",pwHint:"Almeno 6 caratteri",showPw:"Mostra password",hidePw:"Nascondi password",createAcc:"Crea account",haveAcc:"Hai già un account? Accedi",noAcc:"Non hai un account? Registrati",wrongLogin:"Nickname o password errati.",tooMany:"Troppi tentativi. Riprova tra 10 minuti.",guest:"Continua senza account",guestNote:"Senza account i progressi restano solo su questo dispositivo.",accountsOnlySite:"Gli account funzionano su {url}.",onDevice:"Su questo dispositivo",netErr:"Impossibile contattare il server. Riprova.",syncNote:"Tutto viene salvato nel tuo account: accedi da qualsiasi dispositivo.",account:"Account",feat1:"Lezioni passo dopo passo",feat2:"Problemi da partite vere",feat3:"Partite online per Elo"},
+pt:{heroTitle:"Jogue xadrez, mas tem de aprender!",heroSub:"Aprenda com o seu treinador, resolva problemas de partidas reais e jogue online contra pessoas reais.",signUp:"Registar",signIn:"Entrar",password:"Palavra-passe",pwHint:"Pelo menos 6 caracteres",showPw:"Mostrar palavra-passe",hidePw:"Ocultar palavra-passe",createAcc:"Criar conta",haveAcc:"Já tem conta? Entre",noAcc:"Não tem conta? Registe-se",wrongLogin:"Alcunha ou palavra-passe errada.",tooMany:"Demasiadas tentativas. Tente daqui a 10 minutos.",guest:"Continuar sem conta",guestNote:"Sem conta, o progresso fica só neste dispositivo.",accountsOnlySite:"As contas funcionam em {url}.",onDevice:"Neste dispositivo",netErr:"Não foi possível contactar o servidor. Tente outra vez.",syncNote:"Tudo fica guardado na sua conta – entre a partir de qualquer dispositivo.",account:"Conta",feat1:"Lições passo a passo",feat2:"Problemas de partidas reais",feat3:"Partidas online por Elo"},
+pl:{heroTitle:"Graj w szachy, ale musisz się uczyć!",heroSub:"Ucz się z własnym trenerem, rozwiązuj zadania z prawdziwych partii i graj online z prawdziwymi ludźmi.",signUp:"Zarejestruj się",signIn:"Zaloguj się",password:"Hasło",pwHint:"Co najmniej 6 znaków",showPw:"Pokaż hasło",hidePw:"Ukryj hasło",createAcc:"Utwórz konto",haveAcc:"Masz już konto? Zaloguj się",noAcc:"Nie masz konta? Zarejestruj się",wrongLogin:"Zły pseudonim lub hasło.",tooMany:"Zbyt wiele prób. Spróbuj za 10 minut.",guest:"Kontynuuj bez konta",guestNote:"Bez konta postęp zapisuje się tylko na tym urządzeniu.",accountsOnlySite:"Konta działają na {url}.",onDevice:"Na tym urządzeniu",netErr:"Brak połączenia z serwerem. Spróbuj ponownie.",syncNote:"Wszystko zapisuje się na twoim koncie – zaloguj się z dowolnego urządzenia.",account:"Konto",feat1:"Lekcje krok po kroku",feat2:"Zadania z prawdziwych partii",feat3:"Gry online według Elo"},
+lt:{heroTitle:"Žaisk šachmatais, bet tau reikia mokytis!",heroSub:"Mokykis su savo treneriu, spręsk užduotis iš tikrų partijų ir žaisk online prieš tikrus žmones.",signUp:"Registruotis",signIn:"Prisijungti",password:"Slaptažodis",pwHint:"Bent 6 simboliai",showPw:"Rodyti slaptažodį",hidePw:"Slėpti slaptažodį",createAcc:"Sukurti paskyrą",haveAcc:"Jau turi paskyrą? Prisijunk",noAcc:"Neturi paskyros? Registruokis",wrongLogin:"Neteisingas slapyvardis arba slaptažodis.",tooMany:"Per daug bandymų. Bandyk po 10 minučių.",guest:"Tęsti be paskyros",guestNote:"Be paskyros progresas saugomas tik šiame įrenginyje.",accountsOnlySite:"Paskyros veikia svetainėje {url}.",onDevice:"Šiame įrenginyje",netErr:"Nepavyksta pasiekti serverio. Bandyk dar kartą.",syncNote:"Viskas saugoma tavo paskyroje – prisijunk iš bet kurio įrenginio.",account:"Paskyra",feat1:"Pamokos žingsnis po žingsnio",feat2:"Užduotys iš tikrų partijų",feat3:"Online partijos pagal Elo"},
+et:{heroTitle:"Mängi malet, aga sa pead õppima!",heroSub:"Õpi oma treeneriga, lahenda ülesandeid päris mängudest ja mängi online päris inimeste vastu.",signUp:"Registreeru",signIn:"Logi sisse",password:"Parool",pwHint:"Vähemalt 6 märki",showPw:"Näita parooli",hidePw:"Peida parool",createAcc:"Loo konto",haveAcc:"Konto juba olemas? Logi sisse",noAcc:"Kontot pole? Registreeru",wrongLogin:"Vale hüüdnimi või parool.",tooMany:"Liiga palju katseid. Proovi 10 minuti pärast.",guest:"Jätka kontota",guestNote:"Kontota salvestub edenemine ainult selles seadmes.",accountsOnlySite:"Kontod töötavad lehel {url}.",onDevice:"Selles seadmes",netErr:"Serveriga ei saa ühendust. Proovi uuesti.",syncNote:"Kõik salvestub sinu kontole – logi sisse ükskõik millisest seadmest.",account:"Konto",feat1:"Tunnid samm-sammult",feat2:"Ülesanded päris mängudest",feat3:"Online-mängud Elo järgi"},
+uk:{heroTitle:"Грай у шахи, але треба вчитися!",heroSub:"Навчайтеся з власним тренером, розв'язуйте задачі з реальних партій і грайте онлайн з реальними людьми.",signUp:"Зареєструватися",signIn:"Увійти",password:"Пароль",pwHint:"Щонайменше 6 символів",showPw:"Показати пароль",hidePw:"Сховати пароль",createAcc:"Створити акаунт",haveAcc:"Вже є акаунт? Увійдіть",noAcc:"Немає акаунта? Зареєструйтеся",wrongLogin:"Неправильний нікнейм або пароль.",tooMany:"Забагато спроб. Спробуйте через 10 хвилин.",guest:"Продовжити без акаунта",guestNote:"Без акаунта прогрес зберігається лише на цьому пристрої.",accountsOnlySite:"Акаунти працюють на {url}.",onDevice:"На цьому пристрої",netErr:"Не вдається зв'язатися з сервером. Спробуйте ще раз.",syncNote:"Усе зберігається у вашому акаунті – входьте з будь-якого пристрою.",account:"Акаунт",feat1:"Уроки крок за кроком",feat2:"Задачі з реальних партій",feat3:"Онлайн-ігри за Ело"},
+ru:{heroTitle:"Играй в шахматы, но нужно учиться!",heroSub:"Учитесь с личным тренером, решайте задачи из реальных партий и играйте онлайн с реальными людьми.",signUp:"Зарегистрироваться",signIn:"Войти",password:"Пароль",pwHint:"Не менее 6 символов",showPw:"Показать пароль",hidePw:"Скрыть пароль",createAcc:"Создать аккаунт",haveAcc:"Уже есть аккаунт? Войдите",noAcc:"Нет аккаунта? Зарегистрируйтесь",wrongLogin:"Неверный никнейм или пароль.",tooMany:"Слишком много попыток. Попробуйте через 10 минут.",guest:"Продолжить без аккаунта",guestNote:"Без аккаунта прогресс сохраняется только на этом устройстве.",accountsOnlySite:"Аккаунты работают на {url}.",onDevice:"На этом устройстве",netErr:"Не удаётся связаться с сервером. Попробуйте ещё раз.",syncNote:"Всё сохраняется в вашем аккаунте – входите с любого устройства.",account:"Аккаунт",feat1:"Уроки шаг за шагом",feat2:"Задачи из реальных партий",feat3:"Онлайн-игры по Эло"},
+};
+for (const k in T6) Object.assign(T[k], T6[k]);
+
 
 const START_ELO = [200, 200, 200, 200];
 const BOT_ELO = [500, 900, 1300, 1700];
@@ -1413,6 +1464,7 @@ const KEY = 'chesslearn.v3';
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const dayDiff = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
 const PKEY = 'chesslearn.profiles';
+const NAV_LANG = (() => { const n = (navigator.language || 'en').slice(0, 2).toLowerCase(); return ['lv', 'en', 'fr', 'de', 'es', 'it', 'pt', 'pl', 'lt', 'et', 'uk', 'ru'].includes(n) ? n : 'en'; })();
 const newPid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
 const freshState = () => ({ pid: newPid(), unitsV:3, eloFixed:1, nick:'', lang:null, level:null, coach:null, elo:null, eloHist:[], wins:0, losses:0, draws:0, games:0, unlocked:false,
   xp:0, xpDays:{}, streak:0, bestStreak:0, lastDay:null, hearts:MAX_HEARTS, heartsTs:Date.now(), done:{}, lessons:0, goal:20, startUnit:0 });
@@ -1430,7 +1482,8 @@ for (const id in DB.list) { const p = DB.list[id]; if (!p.pid) p.pid = newPid();
     for (const k in (p.done || {})) if (p.done[k]) nd[map(+k)] = true;
     p.done = nd; p.startUnit = Lessons.LEVEL_UNIT[p.level || 0]; p.unitsV = 3; } }
 let S = DB.current && DB.list[DB.current] ? Object.assign(freshState(), DB.list[DB.current]) : freshState();
-const save = () => {
+const save = () => { if (S.token) S.dirty = true; saveLocal(); scheduleSync(); };
+const saveLocal = () => {
   try {
     if (S.coach || DB.current) { if (!DB.current) DB.current = 'p' + Date.now().toString(36); DB.list[DB.current] = S; }
     if (S.lang) DB.lastLang = S.lang;
@@ -1438,7 +1491,7 @@ const save = () => {
   } catch (e) {}
 };
 const t = (k, vars) => {
-  let s = (T[S.lang || DB.lastLang] || T.en)[k]; if (s === undefined) s = T.en[k];
+  let s = (T[S.lang || DB.lastLang || NAV_LANG] || T.en)[k]; if (s === undefined) s = T.en[k];
   if (typeof s === 'string' && vars) for (const v in vars) s = s.split('{' + v + '}').join(vars[v]);
   return s;
 };
@@ -1464,11 +1517,15 @@ const nickHTML = st => st === 'ok' ? `<span class="nickst ok" title="${esc(t('ni
   : st === 'wait' ? `<span class="nickst wait"><span class="spin"></span></span>` : '';
 async function nickRemote(name) {
   const k = nickKey(name);
-  try { const r = await fetch('/api/nick?name=' + encodeURIComponent(name.trim()) + '&owner=' + encodeURIComponent(S.pid)); const j = await r.json(); return (nickCache[k] = !!j.available); }
+  const own = Object.values(DB.list).find(p => !p.token && p.pid && nickKey(p.nick) === k);
+  try { const r = await fetch('/api/nick?name=' + encodeURIComponent(name.trim()) + '&owner=' + encodeURIComponent(own ? own.pid : S.pid)); const j = await r.json(); return (nickCache[k] = !!j.available); }
   catch (e) { return true; }
 }
 async function claimNick(name, old) {
   if (!ONLINE_OK) return true;
+  if (S.token) { // accounts rename on the server
+    try { const r = await fetch('/api/rename', { method: 'POST', headers: authHdr(), body: JSON.stringify({ nick: name }) }); if (r.status === 409) return false; if (r.ok) { const id = accId(name); if (DB.current !== id) { delete DB.list[DB.current]; DB.current = id; } S.nickClaimed = nickKey(name); } return true; } catch (e) { return true; }
+  }
   try {
     const r = await fetch('/api/nick', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, owner: S.pid, old: old || '' }) });
     if (r.status === 409) { nickCache[nickKey(name)] = false; return false; }
@@ -1500,7 +1557,7 @@ async function saveNick(v, statusEl, btn) {
   S.nick = name; save(); return true;
 }
 const newSurvey = step => ({ step, level: S.level, coach: null, list: randomCoaches(), eloText: S.elo ? String(S.elo) : '', nick: S.nick || '' });
-let survey = newSurvey(S.coach ? -1 : Object.keys(DB.list).length ? 'pick' : 0);
+let survey = newSurvey(S.coach ? -1 : 'land');
 let view = 'learn';
 
 /* ===== Sound & speech ===== */
@@ -1603,6 +1660,8 @@ function modal(html, onClick) {
 /* ===== Survey ===== */
 function renderSurvey() {
   const st = survey.step;
+  if (st === 'land' || st === 'pick') return renderLanding();
+  if (st === 'signup' || st === 'signin') return renderAuth(st);
   let h = `<div class="survey">${logoHTML()}<div class="card">`;
   if (st === 'pick') {
     const ids = Object.keys(DB.list);
@@ -1644,10 +1703,10 @@ function renderSurvey() {
       survey = newSurvey(S.coach ? -1 : S.lang ? 1 : 0); return render();
     }
     if (b.dataset.act === 'newprof') { S = freshState(); DB.current = null; S.lang = DB.lastLang; survey = newSurvey(0); return renderSurvey(); }
-    if (b.dataset.act === 'topick') { survey.step = 'pick'; return renderSurvey(); }
+    if (b.dataset.act === 'topick') { survey.step = 'land'; return renderSurvey(); }
     if (b.dataset.level !== undefined) survey.level = +b.dataset.level;
     else if (b.dataset.coach !== undefined) survey.coach = +b.dataset.coach;
-    else if (b.dataset.act === 'back') survey.step--;
+    else if (b.dataset.act === 'back') { if (survey.step === 2 && S.token) return; survey.step = survey.step === 1 ? 'land' : survey.step - 1; }
     else if (b.dataset.act === 'next') {
       if (survey.step === 1) {
         saveNick(survey.nick, document.getElementById('nickSt'), b).then(ok => { if (!ok) return; if (S.coach && S.level !== null) { survey.step = -1; return render(); } survey.step = 2; renderSurvey(); });
@@ -1668,7 +1727,7 @@ function renderSurvey() {
 
 /* ===== Shell ===== */
 function render() {
-  if (survey.step !== -1 || !S.lang || S.level === null || !S.coach) { if (survey.step === -1) survey.step = !S.lang ? 0 : !S.nick ? 1 : S.level === null ? 2 : 3; return renderSurvey(); }
+  if (survey.step !== -1 || !S.lang || S.level === null || !S.coach) { if (survey.step === -1) survey.step = !S.lang ? 'land' : !S.nick ? 1 : S.level === null ? 2 : 3; return renderSurvey(); }
   if (!S.nick) { survey.step = 1; return renderSurvey(); }
   if (!S.elo) { S.elo = START_ELO[S.level]; S.eloHist = [S.elo]; save(); }
   document.documentElement.lang = S.lang;
@@ -1689,8 +1748,9 @@ function logout() {
   modal(`<h2>${esc(t('logout'))}</h2><p>${esc(t('logoutQ'))}</p><div class="btns"><button class="btn primary" data-m="out">${esc(t('logout'))}</button><button class="btn" data-m="stay">${esc(t('stay'))}</button></div>`, a => {
     if (a !== 'out') return;
     save(); game.aiToken++; game.state = null; game.review = null; L = null; if (D) { D.token++; D = null; }
-    DB.current = null; const lang = S.lang; S = freshState(); DB.lastLang = lang; save();
-    view = 'learn'; survey = newSurvey('pick'); render();
+    if (S.token) { fetch('/api/signout', { method: 'POST', headers: authHdr(), body: '{}' }).catch(() => {}); if (S.dirty) syncNow(true); delete DB.list[DB.current]; }
+    DB.current = null; const lang = S.lang; S = freshState(); DB.lastLang = lang; saveLocal();
+    view = 'learn'; survey = newSurvey('land'); render();
   });
 }
 function go(v) {
@@ -2677,6 +2737,151 @@ function renderOnline(v) {
   }
 }
 
+/* ===== Accounts: landing page, sign up / sign in, progress synced to the server ===== */
+const authHdr = () => ({ 'content-type': 'application/json', authorization: 'Bearer ' + S.token });
+const payload = () => { const o = Object.assign({}, S); delete o.token; delete o.dirty; delete o.syncedAt; delete o.live; return o; };
+let syncT = null;
+function scheduleSync() { if (!S.token || !ONLINE_OK) return; clearTimeout(syncT); syncT = setTimeout(syncNow, 1200); }
+async function syncNow(keepalive) {
+  if (!S.token || !ONLINE_OK) return;
+  clearTimeout(syncT);
+  try {
+    const r = await fetch('/api/save', { method: 'PUT', headers: authHdr(), body: JSON.stringify({ data: payload() }), keepalive: !!keepalive });
+    if (r.ok) { const j = await r.json(); S.dirty = false; S.syncedAt = j.updated; saveLocal(); }
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && S.dirty) syncNow(true); });
+async function pullAccount() {
+  if (!S.token || !ONLINE_OK) return;
+  try {
+    const r = await fetch('/api/me', { headers: authHdr() });
+    if (r.status === 401) { S.token = null; saveLocal(); return; }
+    const me = await r.json();
+    if (S.dirty) return syncNow();
+    if (me.updated > (S.syncedAt || 0)) { const tok = S.token; S = Object.assign(freshState(), me.data, { token: tok, nick: me.nick, syncedAt: me.updated, dirty: false }); saveLocal(); if (view !== 'lesson') render(); }
+  } catch (e) {}
+}
+const accId = nick => 'acc_' + nickKey(nick).replace(/[^\p{L}\p{N}]+/gu, '_');
+const eyeIcon = open => open
+  ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
+  : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.9 17.9A10.4 10.4 0 0 1 12 19c-6.4 0-10-7-10-7a18 18 0 0 1 5.1-5.9M9.9 5.2A9.6 9.6 0 0 1 12 5c6.4 0 10 7 10 7a18.2 18.2 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg>';
+function langButton() {
+  const l = langInfo(S.lang || DB.lastLang || NAV_LANG);
+  return `<button class="langbtn" id="langB"><img src="${FLAG_URL[l.flag]}" alt="">${esc(l.lang)} ▾</button>`;
+}
+function wireLangButton() {
+  const b = document.getElementById('langB'); if (!b) return;
+  b.onclick = () => {
+    const m = document.createElement('div'); m.className = 'modal';
+    m.innerHTML = `<div class="box" style="width:min(760px,100%)"><h2>${esc(t('chooseLang'))}</h2><div class="langs" style="margin-top:14px">${LANGS.map(x => langCard(x)).join('')}</div></div>`;
+    m.onclick = e => { const c = e.target.closest('[data-lang]'); if (c) { m.remove(); S.lang = c.dataset.lang; DB.lastLang = S.lang; saveLocal(); renderSurvey(); } else if (e.target === m) m.remove(); };
+    document.body.appendChild(m);
+  };
+}
+function renderLanding() {
+  const guests = Object.keys(DB.list).filter(id => !DB.list[id].token);
+  const fen = 'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 1';
+  root.innerHTML = `<div class="land">
+    <header class="lhdr">${logoHTML()}<div class="lhdr-r">${langButton()}<button class="btn small" data-go="signin">${esc(t('signIn'))}</button><button class="btn small primary" data-go="signup">${esc(t('signUp'))}</button></div></header>
+    <section class="hero">
+      <div class="htext"><h1>${esc(t('heroTitle'))}</h1><p>${esc(t('heroSub'))}</p>
+        <div class="hbtns"><button class="btn primary big" data-go="signup">${esc(t('signUp'))}</button><button class="btn big" data-go="signin">${esc(t('signIn'))}</button></div>
+        <button class="linkbtn" data-go="guest">${esc(t('guest'))} →</button><small class="lvlnote">${esc(t('guestNote'))}</small></div>
+      <div class="hboard">${miniBoard(fen)}<div class="hcoach">${avatarHTML({ color: '#e07b39', piece: 'wq', title: 'GM' }, 64)}<div class="bubble">${esc(t('heroTitle'))}</div></div></div>
+    </section>
+    <section class="feats">
+      <div class="feat">${svgIcon(P.learn, 34, '#58cc02')}<b>${esc(t('feat1'))}</b></div>
+      <div class="feat">${svgIcon(P.puzzle, 34, '#1cb0f6')}<b>${esc(t('feat2'))}</b></div>
+      <div class="feat">${svgIcon(P.online, 34, '#ff9600')}<b>${esc(t('feat3'))}</b></div>
+    </section>
+    ${guests.length ? `<section class="devprofs"><h3>${esc(t('onDevice'))}</h3><div class="coaches profiles">${guests.map(id => { const p = DB.list[id], c = p.coach || { color: '#5d5b58', piece: 'wp' };
+      return `<button class="coach" data-prof="${esc(id)}">${avatarHTML(Object.assign({}, c, { title: '' }), 60)}<span class="nm">${esc(p.nick || '—')}</span><span class="rt">Elo ${p.elo || '–'}</span></button>`; }).join('')}</div></section>` : ''}
+  </div>`;
+  document.documentElement.lang = S.lang || DB.lastLang || NAV_LANG;
+  wireLangButton();
+  root.onclick = e => {
+    const g = e.target.closest('[data-go]');
+    if (g) { const go = g.dataset.go; if (go === 'guest') { S = freshState(); S.lang = DB.lastLang || NAV_LANG; DB.current = null; survey = newSurvey(1); return renderSurvey(); } survey.step = go; survey.upgrade = false; return renderSurvey(); }
+    const p = e.target.closest('[data-prof]');
+    if (p) { S = Object.assign(freshState(), DB.list[p.dataset.prof]); DB.current = p.dataset.prof; saveLocal(); game.state = null; game.review = null; renderLearn.scrolled = false; view = 'learn'; survey = newSurvey(S.coach ? -1 : S.lang ? 1 : 0); return render(); }
+  };
+}
+function renderAuth(mode) {
+  const up = mode === 'signup';
+  if (!S.lang) S.lang = DB.lastLang || NAV_LANG;
+  const pre = survey.upgrade ? S.nick : (survey.authNick || '');
+  root.innerHTML = `<div class="survey"><header class="lhdr" style="width:min(560px,100%);padding:0">${logoHTML()}${langButton()}</header><div class="card authcard">
+    <h1>${esc(t(up ? 'signUp' : 'signIn'))}</h1>
+    ${ONLINE_OK ? `<form id="aForm" autocomplete="on">
+      <label for="aNick">${esc(t('nickL'))}</label>
+      <div class="nickbox"><input id="aNick" type="text" maxlength="20" autocomplete="username" value="${esc(pre)}" placeholder="${esc(t('nickPh'))}"><span id="aNickSt"></span></div>
+      <label for="aPw">${esc(t('password'))}</label>
+      <div class="pwbox"><input id="aPw" type="password" maxlength="200" autocomplete="${up ? 'new-password' : 'current-password'}"><button type="button" class="eye" id="aEye" aria-label="${esc(t('showPw'))}" title="${esc(t('showPw'))}">${eyeIcon(false)}</button></div>
+      ${up ? `<small class="lvlnote">${esc(t('pwHint'))}</small>` : ''}
+      <div class="autherr hidden" id="aErr"></div>
+      <button class="btn primary big" id="aGo" type="submit">${esc(t(up ? 'createAcc' : 'signIn'))}</button>
+      ${up ? `<p class="lvlnote" style="margin:0">${esc(t('syncNote'))}</p>` : ''}
+    </form>
+    <button class="linkbtn" id="aSwap">${esc(t(up ? 'haveAcc' : 'noAcc'))}</button>`
+    : `<div class="explain">${esc(t('accountsOnlySite', { url: SITE.replace('https://', '') }))}</div><a class="btn primary big" href="${SITE}" target="_blank" rel="noopener">${esc(t('openSite'))}</a>`}
+    <div class="row"><button class="btn small" id="aBack">${esc(t('back'))}</button>${survey.upgrade ? '' : `<button class="linkbtn" id="aGuest">${esc(t('guest'))} →</button>`}</div>
+  </div></div>`;
+  wireLangButton();
+  root.onclick = null;
+  const back = document.getElementById('aBack'); back.onclick = () => { if (survey.upgrade) { survey.step = -1; view = 'settings'; return render(); } survey.step = 'land'; renderSurvey(); };
+  const gb = document.getElementById('aGuest'); if (gb) gb.onclick = () => { S = freshState(); S.lang = DB.lastLang || NAV_LANG; DB.current = null; survey = newSurvey(1); renderSurvey(); };
+  if (!ONLINE_OK) return;
+  const nick = document.getElementById('aNick'), pw = document.getElementById('aPw'), go = document.getElementById('aGo'), err = document.getElementById('aErr');
+  document.getElementById('aSwap').onclick = () => { survey.authNick = nick.value; survey.step = up ? 'signin' : 'signup'; renderSurvey(); };
+  const eye = document.getElementById('aEye');
+  eye.onclick = () => { const show = pw.type === 'password'; pw.type = show ? 'text' : 'password'; eye.innerHTML = eyeIcon(show); eye.title = eye.ariaLabel = t(show ? 'hidePw' : 'showPw'); pw.focus(); };
+  let nickOk = !up;
+  const upd = () => { go.disabled = !nick.value.trim() || pw.value.length < (up ? 6 : 1) || (up && !nickOk); };
+  if (up) {
+    const st = document.getElementById('aNickSt');
+    wireNick(nick, st, null);
+    new MutationObserver(() => { nickOk = !!st.querySelector('.nickst.ok'); upd(); }).observe(st, { childList: true, subtree: true });
+    nickOk = !!st.querySelector('.nickst.ok');
+  }
+  nick.addEventListener('input', () => { err.classList.add('hidden'); upd(); });
+  pw.addEventListener('input', () => { err.classList.add('hidden'); upd(); });
+  upd(); setTimeout(() => (pre ? pw : nick).focus(), 50);
+  const fail = msg => { err.textContent = msg; err.classList.remove('hidden'); go.disabled = false; };
+  document.getElementById('aForm').onsubmit = async e => {
+    e.preventDefault(); if (go.disabled) return; go.disabled = true;
+    const name = nick.value.trim().slice(0, 20);
+    try {
+      if (up) {
+        // carry progress over: the profile you are upgrading, or a device profile with the same nickname
+        const base = survey.upgrade ? S : (Object.values(DB.list).find(p => !p.token && nickKey(p.nick) === nickKey(name)) || Object.assign(freshState(), { lang: S.lang }));
+        const oldId = Object.keys(DB.list).find(id => DB.list[id] === base) || (survey.upgrade ? DB.current : null);
+        base.nick = name;
+        const data = Object.assign({}, base); delete data.token;
+        const r = await fetch('/api/signup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nick: name, password: pw.value, owner: base.pid, data }) });
+        if (r.status === 409) { st409(); return; }
+        if (!r.ok) return fail(t('netErr'));
+        const j = await r.json();
+        S = Object.assign(freshState(), base, { token: j.token, nick: j.nick, nickClaimed: nickKey(j.nick), syncedAt: j.updated, dirty: false });
+        if (oldId) delete DB.list[oldId];
+        DB.current = accId(j.nick); saveLocal();
+      } else {
+        const r = await fetch('/api/signin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nick: name, password: pw.value }) });
+        if (r.status === 401) return fail(t('wrongLogin'));
+        if (r.status === 429) return fail(t('tooMany'));
+        if (!r.ok) return fail(t('netErr'));
+        const j = await r.json();
+        S = Object.assign(freshState(), j.data, { token: j.token, nick: j.nick, nickClaimed: nickKey(j.nick), syncedAt: j.updated, dirty: false });
+        if (!S.lang) S.lang = DB.lastLang || NAV_LANG;
+        DB.current = accId(j.nick); saveLocal();
+      }
+    } catch (ex) { return fail(t('netErr')); }
+    game.state = null; game.review = null; renderLearn.scrolled = false; view = 'learn';
+    survey = newSurvey(S.coach ? -1 : 2); survey.upgrade = false;
+    sound('good'); render();
+  };
+  const st409 = () => { document.getElementById('aNickSt').innerHTML = nickHTML('bad'); nickOk = false; upd(); };
+}
+
 /* ===== Profile ===== */
 function renderProfile(v) {
   const hist = (S.eloHist || []).slice(-30);
@@ -2714,6 +2919,9 @@ function renderProfile(v) {
 }
 function renderSettings(v) {
   v.innerHTML = `<div class="settings">
+    <section><h2>${esc(t('account'))}</h2>${S.token
+      ? `<div class="accok">${svgIcon(P.check, 20, '#58cc02')}<b>${esc(S.nick)}</b><span class="lvlnote">${esc(t('syncNote'))}</span></div>`
+      : `<p class="lvlnote" style="margin:0 0 12px">${esc(t('guestNote'))}</p><button class="btn small primary" data-act="upgrade">${esc(t('createAcc'))}</button>`}</section>
     <section><h2>${esc(t('nickL'))}</h2><div class="eloin" style="margin:0"><span class="nickbox" style="flex:1"><input id="snick" type="text" maxlength="20" value="${esc(S.nick)}" style="width:100%"><span id="snst"></span></span><button class="btn small primary" data-act="nick">${esc(t('saveL'))}</button></div></section>
     <section><h2>${esc(t('language'))}</h2><div class="langs">${LANGS.map(l => langCard(l, S.lang === l.code ? 'sel' : '')).join('')}</div></section>
     <section><h2>${esc(t('dailyGoal'))}</h2><div class="goals">${[10, 20, 30, 50].map(g => `<button data-goal="${g}" class="${S.goal === g ? 'sel' : ''}">${g} XP</button>`).join('')}</div></section>
@@ -2725,13 +2933,15 @@ function renderSettings(v) {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.lang) { if (document.querySelector('.picktoast')) return; pickLanguage(b.dataset.lang, b, () => { S.lang = b.dataset.lang; save(); render(); }); }
     else if (b.dataset.goal) { S.goal = +b.dataset.goal; save(); render(); }
+    else if (b.dataset.act === 'upgrade') { survey.step = 'signup'; survey.upgrade = true; renderSurvey(); }
     else if (b.dataset.act === 'nick') { saveNick(document.getElementById('snick').value, document.getElementById('snst'), b).then(ok => { if (ok) render(); }); }
     else if (b.dataset.level !== undefined) { S.level = +b.dataset.level; S.startUnit = Lessons.LEVEL_UNIT[S.level]; save(); game.state = null; render(); }
     else if (b.dataset.act === 'restart') { survey = newSurvey(0); S.coach = null; save(); render(); }
   };
 }
 
-if (ONLINE_OK && S.coach && S.nick && S.nickClaimed !== nickKey(S.nick)) {
+if (S.token) pullAccount();
+else if (ONLINE_OK && S.coach && S.nick && S.nickClaimed !== nickKey(S.nick)) {
   claimNick(S.nick).then(ok => { if (ok) return save(); survey = newSurvey(1); survey.nick = S.nick; S.nick = ''; save(); render(); });
 }
 window.__CL_TEST__ && (window.__CL = { get O() { return O; }, get D() { return D; }, startDrill, game, Chess, Lessons, get L() { return L; }, applyGameMove, renderGamePanel, startLesson, startReview, S });
