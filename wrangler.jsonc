@@ -9,10 +9,14 @@
   "durable_objects": {
     "bindings": [
       { "name": "LOBBY", "class_name": "Lobby" },
-      { "name": "GAME", "class_name": "Game" }
+      { "name": "GAME", "class_name": "Game" },
+      { "name": "NAMES", "class_name": "Names" }
     ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lobby", "Game"] }],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Lobby", "Game"] },
+    { "tag": "v2", "new_sqlite_classes": ["Names"] }
+  ],
   // Your own address. Change it here if you want another subdomain.
   "routes": [{ "pattern": "chesslearn.vecumniekukauss.com", "custom_domain": true }]
 }
