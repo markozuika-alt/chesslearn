@@ -463,6 +463,7 @@ main{flex:1;min-width:0;padding:22px;display:flex;justify-content:center}
 .clock.on.low{background:#e02828;color:#fff}
 .drawp{background:#21201d;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;border-left:4px solid #ffc800}
 a.btn{text-decoration:none;color:#fff}
+.unitbanner{margin-bottom:52px}
 
 </style>
 </head>
@@ -847,7 +848,7 @@ const Lessons = (() => {
     gameUnit(2, '#00b894', '#00967a', 'wr'),
     gameUnit(3, '#a560e8', '#8547c4', 'wk'),
   ];
-  const LEVEL_UNIT = [0, 1, 3, 5];
+  const LEVEL_UNIT = [0, 1, 3, 6]; // Sācējs: Figūras, Iesācējs: Ņemšana, Vidējais: Mats, Pieredzējis: Spēles uzdevumi III
   const FLAT = []; UNITS.forEach((u, ui) => u.lessons.forEach((l, li) => FLAT.push({ ui, li, l })));
   const firstOfUnit = ui => FLAT.findIndex(x => x.ui === ui);
   return { UNITS, FLAT, firstOfUnit, LEVEL_UNIT, stars, check, capture, safe, MATE_BACK, MATE_KING, MATE_SPECIAL, MATE2, FORKS, SKEWERS, HANGING };
@@ -1410,7 +1411,7 @@ const KEY = 'chesslearn.v3';
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const dayDiff = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
 const PKEY = 'chesslearn.profiles';
-const freshState = () => ({ unitsV:2, eloFixed:1, nick:'', lang:null, level:null, coach:null, elo:null, eloHist:[], wins:0, losses:0, draws:0, games:0, unlocked:false,
+const freshState = () => ({ unitsV:3, eloFixed:1, nick:'', lang:null, level:null, coach:null, elo:null, eloHist:[], wins:0, losses:0, draws:0, games:0, unlocked:false,
   xp:0, xpDays:{}, streak:0, bestStreak:0, lastDay:null, hearts:MAX_HEARTS, heartsTs:Date.now(), done:{}, lessons:0, goal:20, startUnit:0 });
 let DB = { list:{}, current:null, lastLang:null };
 try { DB = Object.assign(DB, JSON.parse(localStorage.getItem(PKEY) || '{}')); } catch (e) {}
@@ -1421,10 +1422,10 @@ if (!Object.keys(DB.list).length) { // bring over a profile saved by an earlier 
   } catch (e) {}
 }
 // Elo always starts at 200; profiles that never played a rated game are reset to it
-for (const id in DB.list) { const p = DB.list[id]; if (!p.games && !p.eloFixed) { p.elo = 200; p.eloHist = [200]; } p.eloFixed = 1; if (p.unitsV !== 2) { // lesson path got new units: move finished lessons to their new place
+for (const id in DB.list) { const p = DB.list[id]; if (!p.games && !p.eloFixed) { p.elo = 200; p.eloHist = [200]; } p.eloFixed = 1; if (p.unitsV === 2) { p.startUnit = Lessons.LEVEL_UNIT[p.level || 0]; p.unitsV = 3; } if (p.unitsV !== 2 && p.unitsV !== 3) { // lesson path got new units: move finished lessons to their new place
     const map = k => k <= 1 ? 0 : k <= 3 ? 1 : k === 4 ? 2 : k === 5 ? 3 : k <= 11 ? k - 2 : k <= 16 ? k + 3 : k + 8, nd = {};
     for (const k in (p.done || {})) if (p.done[k]) nd[map(+k)] = true;
-    p.done = nd; p.startUnit = [0, 1, 3, 5][p.level || 0]; p.unitsV = 2; } }
+    p.done = nd; p.startUnit = Lessons.LEVEL_UNIT[p.level || 0]; p.unitsV = 3; } }
 let S = DB.current && DB.list[DB.current] ? Object.assign(freshState(), DB.list[DB.current]) : freshState();
 const save = () => {
   try {
@@ -1551,7 +1552,7 @@ function pickLanguage(code, btn, after) {
   if (btn) btn.classList.add('picked');
   const toast = document.createElement('div'); toast.className = 'picktoast';
   toast.innerHTML = `<div><img src="${FLAG_URL[l.flag]}" alt=""><b>${esc(l.country)}</b></div>`;
-  document.body.appendChild(toast); speak(l.country, l.tts);
+  document.body.appendChild(toast);
   setTimeout(() => { toast.remove(); after(); }, 1100);
 }
 function modal(html, onClick) {
@@ -1657,10 +1658,11 @@ function go(v) {
 /* ===== Learn path ===== */
 // "SĀKT" sits on the first unfinished lesson from the very start; the survey level only unlocks later units to jump to
 // "SĀKT" is the lesson right after the furthest one you finished (lesson 1 if nothing is done yet)
+// The survey level decides where you start: beginners at unit 1, the strongest players straight at the hard game puzzles
 function curLesson() {
-  const n = Lessons.FLAT.length; let last = -1;
+  const n = Lessons.FLAT.length, startK = Lessons.firstOfUnit(S.startUnit); let last = -1;
   for (const k in S.done) if (S.done[k]) last = Math.max(last, +k);
-  let c = last + 1; while (c < n && S.done[c]) c++;
+  let c = last >= startK ? last + 1 : startK; while (c < n && S.done[c]) c++;
   if (c >= n) { c = -1; for (let i = 0; i < n; i++) if (!S.done[i]) { c = i; break; } }
   return c;
 }
