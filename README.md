@@ -57,3 +57,4 @@ Tad atver http://localhost:8787 divos dažādos pārlūkos (vai vienā parastaj�
 - Ja cita apakšdomēna vajag, nomaini adresi failā `wrangler.jsonc` (rinda `"pattern"`) un failā `public/index.html` meklē `chesslearn.vecumniekukauss.com`.
 OK
 OK2
+ok3
