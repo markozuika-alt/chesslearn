@@ -55,3 +55,4 @@ Tad atver http://localhost:8787 divos dažādos pārlūkos (vai vienā parastaj�
 - Pretinieku meklē ar līdzīgu Elo; jo ilgāk gaidi, jo plašāks meklēšanas loks.
 - Ja spēlētājs aizver lapu, viņam ir 40 sekundes atgriezties, citādi viņš zaudē.
 - Ja cita apakšdomēna vajag, nomaini adresi failā `wrangler.jsonc` (rinda `"pattern"`) un failā `public/index.html` meklē `chesslearn.vecumniekukauss.com`.
+OK
