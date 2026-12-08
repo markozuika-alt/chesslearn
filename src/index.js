@@ -2,6 +2,7 @@
 // Serves the website from ./public and runs online play:
 //   /api/lobby          WebSocket: matchmaking by Elo and time control
 //   /api/game/<id>      WebSocket: one live game (moves checked on the server, clocks, resign, draw)
+//   /api/nick           nickname check (GET) and claim (POST) – every nickname is unique for all players
 import { DurableObject } from 'cloudflare:workers';
 import { Chess } from './engine.js';
 
@@ -20,6 +21,7 @@ export default {
       if (!/^[a-f0-9-]{36}$/.test(id)) return new Response('Bad game id', { status: 400 });
       return env.GAME.get(env.GAME.idFromName(id)).fetch(req);
     }
+    if (url.pathname === '/api/nick') return env.NAMES.get(env.NAMES.idFromName('names')).fetch(req);
     if (url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });
     return env.ASSETS.fetch(req);
   },
@@ -208,4 +210,36 @@ export class Game extends DurableObject {
     this.broadcast({ t: 'oppGone' }, a.color);
   }
   async webSocketError(ws) { return this.webSocketClose(ws); }
+}
+
+/* ---------- Names: one nickname = one player, across all devices and languages ---------- */
+const nickKey = n => String(n || '').normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
+const json = (obj, status) => new Response(JSON.stringify(obj), { status: status || 200, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+export class Names extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS names (key TEXT PRIMARY KEY, nick TEXT, owner TEXT, ts INTEGER)');
+  }
+  ownerOf(key) { const r = this.ctx.storage.sql.exec('SELECT owner FROM names WHERE key = ?', key).toArray(); return r.length ? r[0].owner : null; }
+  async fetch(req) {
+    const url = new URL(req.url);
+    if (req.method === 'GET') {
+      const key = nickKey(url.searchParams.get('name')), owner = String(url.searchParams.get('owner') || '');
+      if (!key || key.length > 20) return json({ available: false });
+      const o = this.ownerOf(key);
+      return json({ available: !o || o === owner });
+    }
+    if (req.method === 'POST') {
+      let d; try { d = await req.json(); } catch (e) { return json({ error: 'bad json' }, 400); }
+      const key = nickKey(d.name), owner = String(d.owner || '').slice(0, 64), nick = String(d.name || '').trim().slice(0, 20);
+      if (!key || key.length > 20 || owner.length < 8) return json({ error: 'bad name' }, 400);
+      const o = this.ownerOf(key);
+      if (o && o !== owner) return json({ available: false }, 409);
+      this.ctx.storage.sql.exec('INSERT OR REPLACE INTO names (key, nick, owner, ts) VALUES (?, ?, ?, ?)', key, nick, owner, Date.now());
+      const oldKey = nickKey(d.old);
+      if (oldKey && oldKey !== key) this.ctx.storage.sql.exec('DELETE FROM names WHERE key = ? AND owner = ?', oldKey, owner);
+      return json({ ok: true });
+    }
+    return json({ error: 'method' }, 405);
+  }
 }
