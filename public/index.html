@@ -1,9 +1,15 @@
 <!DOCTYPE html>
-<html lang="lv">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chess Learn</title>
+<title>ChessLearn – Play chess, but you need to learn!</title>
+<meta name="description" content="Learn chess step by step with your own coach: lessons, puzzles from real games and online games by Elo. Free, in 12 languages.">
+<meta name="theme-color" content="#262421">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%234338ca%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2227%22%20r%3D%228%22%2F%3E%3Cpath%20d%3D%22M25%2036h14l-2%204h-10z%22%2F%3E%3Cpath%20d%3D%22M27%2040h10c1%205%203%208%206%2010H21c3-2%205-5%206-10z%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%2250%22%20width%3D%2230%22%20height%3D%225%22%20rx%3D%222.5%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M32%209%2050%2016%2032%2023%2014%2016z%22%20fill%3D%22%23fbbf24%22%2F%3E%3Cpath%20d%3D%22M23%2019.5v5c3%202%2015%202%2018%200v-5L32%2023z%22%20fill%3D%22%23f59e0b%22%2F%3E%3Cpath%20d%3D%22M48%2016.5v8%22%20stroke%3D%22%23fbbf24%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2226%22%20r%3D%222.2%22%20fill%3D%22%23fbbf24%22%2F%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta property="og:title" content="ChessLearn">
+<meta property="og:description" content="Play chess, but you need to learn!">
 <meta name="claude:search" content="A gamified chess learning web app: pick a language from real country flags, take a short level survey, choose a coach, then follow a winding lesson path of units with XP, day streaks, hearts, combos, collect-the-stars puzzles and mini games. Play full games against the coach with Elo tracking and a move-by-move game review with accuracy, move grades, an evaluation bar and best-move arrows. Chess trainer, chess lessons, play vs computer.">
 <style>
 /* VOICE: playful, encouraging chess school at night
@@ -46,8 +52,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #f0c04a;outline-offse
 /* survey */
 .survey{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 16px}
 .logo{display:flex;align-items:center;gap:10px;font-size:30px;font-weight:900;letter-spacing:-.5px}
-.logo img{width:44px;height:44px}
-.logo b{color:var(--green)}
+.logo .logoic{width:44px;height:44px;flex:none;border-radius:11px}
+.logo b{color:#a5b4fc}
 .survey .card{background:var(--panel);border-radius:14px;padding:30px;width:min(860px,100%);margin-top:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .survey h1{font-size:28px;margin:4px 0 6px;text-align:center;text-wrap:balance}
 .survey .sub{color:var(--muted);text-align:center;margin:0 0 22px;font-weight:500}
@@ -93,7 +99,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #f0c04a;outline-offse
 .app{display:flex;min-height:100vh}
 .side{width:176px;background:var(--side);flex:none;display:flex;flex-direction:column;padding:12px 0}
 .side .logo{font-size:19px;padding:6px 14px 18px;gap:7px}
-.side .logo img{width:30px;height:30px}
+.side .logo .logoic{width:30px;height:30px;border-radius:8px}
 .nav{display:flex;align-items:center;gap:12px;padding:12px 16px;font-size:16px;color:#dcdbda;text-align:left;width:100%;min-height:44px}
 .nav:hover{background:#1e1d1b;color:#fff}
 .nav.on{background:#1e1d1b;color:#fff;box-shadow:inset 4px 0 0 var(--green)}
@@ -501,6 +507,49 @@ a.btn{text-decoration:none;color:#fff}
 .autherr{background:#4a2321;color:#ffb3ad;border-radius:8px;padding:10px 12px;font-size:15px}
 .accok{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:17px}
 @media (max-width:860px){ .hero{grid-template-columns:minmax(0,1fr)} .hboard .mini{margin:0 auto} .hcoach{left:0} .feats{grid-template-columns:minmax(0,1fr)} .hbtns .btn{min-width:0} }
+/* privacy policy, footer, account deletion */
+.policy{position:fixed;inset:0;z-index:200;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.policy .pbar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,40px);background:rgba(38,36,33,.96);border-bottom:1px solid #3a3835;backdrop-filter:blur(6px)}
+.policy .pbar .logo{font-size:22px}.policy .pbar .logo .logoic{width:34px;height:34px;border-radius:9px}
+.pdoc{max-width:760px;margin:0 auto;padding:28px clamp(18px,5vw,40px) 80px;font-weight:500;line-height:1.65;color:#d6d4d1;font-size:16px}
+.pdoc h1{font-size:clamp(28px,6vw,40px);color:#fff;margin:0 0 4px;font-weight:900}
+.pdoc h2{font-size:20px;color:#fff;margin:30px 0 8px;font-weight:800}
+.pdoc ul{padding-left:20px;margin:8px 0}.pdoc li{margin:8px 0}.pdoc b{color:#fff}
+.pdoc a,.sitefoot a,.accfoot a,.agree a{color:#a5b4fc;text-decoration:underline;text-underline-offset:3px}
+.pdoc .pdate{color:#9a9896;margin:0 0 18px;font-size:14px}.pdoc .pnote{background:#312e81;color:#e0e7ff;padding:10px 14px;border-radius:10px}
+body.noscroll{overflow:hidden}
+.sitefoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:40px;padding:22px 0 8px;border-top:1px solid #3a3835;color:#9a9896;font-size:14px;font-weight:600}
+.sitefoot .logoic{width:24px;height:24px;border-radius:6px}
+.accfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid #3a3835;font-size:14px}
+.btn.danger{background:#b3261e;color:#fff;box-shadow:0 4px 0 #7f1b15}.btn.danger:hover{background:#c8322a}
+.modal .pwbox input{width:100%}
+.flash{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#312e81;color:#fff;padding:12px 20px;border-radius:12px;z-index:300;font-weight:700;box-shadow:0 6px 20px #0006}
+/* ===== mobile: top bar + bottom tab bar ===== */
+.mtop,.nav .sl{display:none}
+@media (max-width:760px){
+  .mtop{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:35;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:rgba(32,31,28,.97);border-bottom:1px solid #3a3835;backdrop-filter:blur(6px)}
+  .mtop .logo{font-size:20px;gap:8px}.mtop .logo .logoic{width:32px;height:32px;border-radius:8px}
+  .mme{display:flex;align-items:center;gap:8px;background:#262421;border-radius:999px;padding:5px 12px 5px 8px;font-size:14px;color:#dcdbda;max-width:52%}
+  .mme img{height:14px;width:auto;border-radius:2px}.mme span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mme b{color:#fff;font-size:15px}
+  .side{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:40;padding:4px 4px calc(4px + env(safe-area-inset-bottom));border-top:1px solid #3a3835;background:rgba(32,31,28,.98);backdrop-filter:blur(6px);gap:0}
+  .side .me{display:none}
+  .nav{min-width:0;font-size:10.5px;padding:6px 1px 5px;gap:3px}
+  .nav .ll{display:none}.nav .sl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .nav.on{box-shadow:none;color:#fff;background:transparent}.nav.on svg{color:#a5b4fc;fill:#a5b4fc}
+  .nav.on .sl{color:#fff}
+  main{padding:12px 12px calc(84px + env(safe-area-inset-bottom))}
+  .lhdr{flex-wrap:nowrap;padding:12px 0}
+  .lhdr .logo{font-size:22px;gap:8px}.lhdr .logo .logoic{width:34px;height:34px;border-radius:9px}
+  .lhdr-r>.btn{display:none}
+  .langbtn{padding:6px 10px;min-height:36px;font-size:14px}
+  .hero h1{font-size:clamp(32px,9vw,44px)}
+  .sitefoot{flex-direction:column;align-items:flex-start;gap:8px}
+  .policy .pbar .logo{font-size:19px}
+}
+@media (max-width:380px){ .nav{font-size:9.5px} .nav svg{width:20px;height:20px} }
+.modal .pwbox input{width:100%;padding:12px 14px;border-radius:10px;background:#1f1e1b;border:2px solid #4a4845;color:#fff;font:inherit;font-size:17px;outline:none}
+.modal .pwbox input:focus{border-color:#a5b4fc}
+.modal .autherr{margin:8px 0}
 
 </style>
 </head>
@@ -1426,6 +1475,22 @@ ru:{aborted:"Игра отменена – первый ход не сделан
 };
 for (const k in T5) Object.assign(T[k], T5[k]);
 
+const T7 = {
+lv:{privacy:"Privātuma politika",agreePolicy:"Izveidojot kontu, tu piekrīti [privātuma politikai].",deleteAcc:"Dzēst kontu",deleteQ:"Konts un viss progress serverī tiks neatgriezeniski izdzēsts. Ievadi paroli, lai apstiprinātu.",deleted:"Konts izdzēsts.",close:"Aizvērt",cancel:"Atcelt",contact:"Kontakti",policyLangNote:""},
+en:{privacy:"Privacy Policy",agreePolicy:"By creating an account you agree to the [Privacy Policy].",deleteAcc:"Delete account",deleteQ:"Your account and all progress on the server will be permanently deleted. Enter your password to confirm.",deleted:"Account deleted.",close:"Close",cancel:"Cancel",contact:"Contact",policyLangNote:""},
+fr:{privacy:"Politique de confidentialité",agreePolicy:"En créant un compte, tu acceptes la [politique de confidentialité].",deleteAcc:"Supprimer le compte",deleteQ:"Ton compte et toute ta progression sur le serveur seront définitivement supprimés. Saisis ton mot de passe pour confirmer.",deleted:"Compte supprimé.",close:"Fermer",cancel:"Annuler",contact:"Contact",policyLangNote:"Cette politique est disponible en anglais."},
+de:{privacy:"Datenschutzerklärung",agreePolicy:"Mit dem Erstellen eines Kontos stimmst du der [Datenschutzerklärung] zu.",deleteAcc:"Konto löschen",deleteQ:"Dein Konto und dein gesamter Fortschritt auf dem Server werden endgültig gelöscht. Gib zur Bestätigung dein Passwort ein.",deleted:"Konto gelöscht.",close:"Schließen",cancel:"Abbrechen",contact:"Kontakt",policyLangNote:"Diese Erklärung ist auf Englisch verfügbar."},
+es:{privacy:"Política de privacidad",agreePolicy:"Al crear una cuenta aceptas la [política de privacidad].",deleteAcc:"Eliminar cuenta",deleteQ:"Tu cuenta y todo tu progreso en el servidor se eliminarán para siempre. Escribe tu contraseña para confirmar.",deleted:"Cuenta eliminada.",close:"Cerrar",cancel:"Cancelar",contact:"Contacto",policyLangNote:"Esta política está disponible en inglés."},
+it:{privacy:"Informativa sulla privacy",agreePolicy:"Creando un account accetti l'[informativa sulla privacy].",deleteAcc:"Elimina account",deleteQ:"Il tuo account e tutti i progressi sul server verranno eliminati per sempre. Inserisci la password per confermare.",deleted:"Account eliminato.",close:"Chiudi",cancel:"Annulla",contact:"Contatti",policyLangNote:"Questa informativa è disponibile in inglese."},
+pt:{privacy:"Política de privacidade",agreePolicy:"Ao criar uma conta, aceitas a [política de privacidade].",deleteAcc:"Eliminar conta",deleteQ:"A tua conta e todo o progresso no servidor serão apagados para sempre. Escreve a palavra-passe para confirmar.",deleted:"Conta eliminada.",close:"Fechar",cancel:"Cancelar",contact:"Contacto",policyLangNote:"Esta política está disponível em inglês."},
+pl:{privacy:"Polityka prywatności",agreePolicy:"Tworząc konto, akceptujesz [politykę prywatności].",deleteAcc:"Usuń konto",deleteQ:"Twoje konto i cały postęp na serwerze zostaną trwale usunięte. Wpisz hasło, aby potwierdzić.",deleted:"Konto usunięte.",close:"Zamknij",cancel:"Anuluj",contact:"Kontakt",policyLangNote:"Ta polityka jest dostępna po angielsku."},
+lt:{privacy:"Privatumo politika",agreePolicy:"Kurdamas paskyrą sutinki su [privatumo politika].",deleteAcc:"Ištrinti paskyrą",deleteQ:"Tavo paskyra ir visa pažanga serveryje bus ištrinta visam laikui. Įvesk slaptažodį, kad patvirtintum.",deleted:"Paskyra ištrinta.",close:"Uždaryti",cancel:"Atšaukti",contact:"Kontaktai",policyLangNote:"Ši politika pateikiama anglų kalba."},
+et:{privacy:"Privaatsuspoliitika",agreePolicy:"Kontot luues nõustud [privaatsuspoliitikaga].",deleteAcc:"Kustuta konto",deleteQ:"Sinu konto ja kogu edenemine serveris kustutatakse jäädavalt. Kinnitamiseks sisesta parool.",deleted:"Konto kustutatud.",close:"Sulge",cancel:"Tühista",contact:"Kontakt",policyLangNote:"See poliitika on saadaval inglise keeles."},
+uk:{privacy:"Політика конфіденційності",agreePolicy:"Створюючи акаунт, ти погоджуєшся з [політикою конфіденційності].",deleteAcc:"Видалити акаунт",deleteQ:"Твій акаунт і весь прогрес на сервері буде остаточно видалено. Введи пароль для підтвердження.",deleted:"Акаунт видалено.",close:"Закрити",cancel:"Скасувати",contact:"Контакти",policyLangNote:"Ця політика доступна англійською."},
+ru:{privacy:"Политика конфиденциальности",agreePolicy:"Создавая аккаунт, вы соглашаетесь с [политикой конфиденциальности].",deleteAcc:"Удалить аккаунт",deleteQ:"Ваш аккаунт и весь прогресс на сервере будут удалены навсегда. Введите пароль для подтверждения.",deleted:"Аккаунт удалён.",close:"Закрыть",cancel:"Отмена",contact:"Контакты",policyLangNote:"Эта политика доступна на английском."},
+};
+for (const k in T7) Object.assign(T[k], T7[k]);
+
 const T6 = {
 lv:{heroTitle:"Spēlē šahu, bet tev jāmācās!",heroSub:"Mācies ar savu treneri, risini uzdevumus no īstām partijām un spēlē online pret cilvēkiem.",signUp:"Reģistrēties",signIn:"Pieslēgties",password:"Parole",pwHint:"Vismaz 6 simboli",showPw:"Rādīt paroli",hidePw:"Slēpt paroli",createAcc:"Izveidot kontu",haveAcc:"Jau ir konts? Pieslēdzies",noAcc:"Nav konta? Reģistrējies",wrongLogin:"Nepareizs segvārds vai parole.",tooMany:"Pārāk daudz mēģinājumu. Pamēģini pēc 10 minūtēm.",guest:"Turpināt bez konta",guestNote:"Bez konta progress glabājas tikai šajā ierīcē.",accountsOnlySite:"Konti darbojas vietnē {url}.",onDevice:"Šajā ierīcē",netErr:"Nevar sazināties ar serveri. Mēģini vēlreiz.",syncNote:"Viss tiek saglabāts tavā kontā – pieslēdzies no jebkuras ierīces.",account:"Konts",feat1:"Nodarbības soli pa solim",feat2:"Uzdevumi no īstām partijām",feat3:"Online spēles pēc Elo"},
 en:{heroTitle:"Play chess, but you need to learn!",heroSub:"Learn with your own coach, solve puzzles from real games and play real people online.",signUp:"Sign up",signIn:"Sign in",password:"Password",pwHint:"At least 6 characters",showPw:"Show password",hidePw:"Hide password",createAcc:"Create account",haveAcc:"Already have an account? Sign in",noAcc:"No account? Sign up",wrongLogin:"Wrong nickname or password.",tooMany:"Too many attempts. Try again in 10 minutes.",guest:"Continue without an account",guestNote:"Without an account, progress is saved on this device only.",accountsOnlySite:"Accounts work on {url}.",onDevice:"On this device",netErr:"Can't reach the server. Please try again.",syncNote:"Everything is saved to your account – sign in from any device.",account:"Account",feat1:"Step-by-step lessons",feat2:"Puzzles from real games",feat3:"Online games by Elo"},
@@ -1464,7 +1529,7 @@ const KEY = 'chesslearn.v3';
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const dayDiff = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
 const PKEY = 'chesslearn.profiles';
-const NAV_LANG = (() => { const n = (navigator.language || 'en').slice(0, 2).toLowerCase(); return ['lv', 'en', 'fr', 'de', 'es', 'it', 'pt', 'pl', 'lt', 'et', 'uk', 'ru'].includes(n) ? n : 'en'; })();
+const NAV_LANG = 'en'; // first visit is always in English; the language button changes it
 const newPid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
 const freshState = () => ({ pid: newPid(), unitsV:3, eloFixed:1, nick:'', lang:null, level:null, coach:null, elo:null, eloHist:[], wins:0, losses:0, draws:0, games:0, unlocked:false,
   xp:0, xpDays:{}, streak:0, bestStreak:0, lastDay:null, hearts:MAX_HEARTS, heartsTs:Date.now(), done:{}, lessons:0, goal:20, startUnit:0 });
@@ -1626,7 +1691,8 @@ const flame = s => `<svg viewBox="0 0 24 24" width="${s}" height="${s}"><path d=
 const heart = s => `<svg viewBox="0 0 24 24" width="${s}" height="${s}"><path d="M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.7-8 11-8 11z" fill="#ff4b4b"/><path d="M7.5 7.5a2 2 0 0 1 2-1" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".7"/></svg>`;
 const gem = s => `<svg viewBox="0 0 24 24" width="${s}" height="${s}"><path d="M13 2 3 14h7l-1 8 10-12h-7z" fill="#ffc800" stroke="#e0a100" stroke-width="1" stroke-linejoin="round"/></svg>`;
 const avatarHTML = (c, size) => `<div class="avatar" style="background:${c.color};width:${size}px;height:${size}px"><img src="${PIECE_URL[c.piece]}" alt="">${c.title ? `<i>${c.title}</i>` : ''}</div>`;
-const logoHTML = () => `<div class="logo"><img src="${PIECE_URL.wn}" alt=""><span>Chess<b>Learn</b></span></div>`;
+const LOGO_SVG = '<svg class="logoic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#4338ca"/><g fill="#fff"><circle cx="32" cy="27" r="8"/><path d="M25 36h14l-2 4h-10z"/><path d="M27 40h10c1 5 3 8 6 10H21c3-2 5-5 6-10z"/><rect x="17" y="50" width="30" height="5" rx="2.5"/></g><path d="M32 9 50 16 32 23 14 16z" fill="#fbbf24"/><path d="M23 19.5v5c3 2 15 2 18 0v-5L32 23z" fill="#f59e0b"/><path d="M48 16.5v8" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/><circle cx="48" cy="26" r="2.2" fill="#fbbf24"/></svg>';
+const logoHTML = () => `<div class="logo" aria-label="ChessLearn">${LOGO_SVG}<span>Chess<b>Learn</b></span></div>`;
 const langCard = (l, cls) => `<button class="lang ${cls || ''}" data-lang="${l.code}"><span class="fl"><img src="${FLAG_URL[l.flag]}" alt=""></span><span class="cn">${esc(l.country)}</span><span class="ln">${esc(l.lang)}</span></button>`;
 const levelOpts = sel => t('levels').map(([n, d], i) => `<button class="opt ${sel === i ? 'sel' : ''}" data-level="${i}"><div class="ico"><img src="${PIECE_URL[LEVEL_ICON[i]]}" alt=""></div><div><b>${esc(n)}</b><small>${esc(d)}</small></div></button>`).join('');
 function san(s, m) {
@@ -1732,11 +1798,11 @@ function render() {
   if (!S.elo) { S.elo = START_ELO[S.level]; S.eloHist = [S.elo]; save(); }
   document.documentElement.lang = S.lang;
   if (view === 'lesson') return renderLesson();
-  const nav = (id, label, dis) => `<button class="nav ${(view === 'drill' ? 'drills' : view) === id ? 'on' : ''}" data-nav="${id}" ${dis ? 'disabled title="' + esc(t('unlockPlay')) + '"' : ''}>${svgIcon(P[id])}<span>${esc(label)}</span></button>`;
+  const nav = (id, label, dis, short) => `<button class="nav ${(view === 'drill' ? 'drills' : view) === id ? 'on' : ''}" data-nav="${id}" aria-label="${esc(label)}" ${dis ? 'disabled title="' + esc(t('unlockPlay')) + '"' : ''}>${svgIcon(P[id])}<span class="ll">${esc(label)}</span><span class="sl">${esc(short || label)}</span></button>`;
   const navOn = view === 'drill' ? 'drills' : view;
-  root.innerHTML = `<div class="app"><aside class="side">${logoHTML()}
-      ${nav('learn', t('learn'))}${nav('drills', t('drills'))}${nav('play', t('play'), !S.unlocked)}${nav('online', t('online'))}${nav('profile', t('profile'))}${nav('settings', t('settings'))}
-      <div class="me"><img src="${FLAG_URL[langInfo(S.lang).flag]}" alt=""><div><small>${esc(S.nick)}</small><b id="sideElo">${myElo()}</b></div></div>
+  root.innerHTML = `<div class="app"><header class="mtop">${logoHTML()}<button class="mme" data-nav="profile"><img src="${FLAG_URL[langInfo(S.lang).flag]}" alt=""><span>${esc(S.nick)}</span><b class="eloLive">${myElo()}</b></button></header><aside class="side">${logoHTML()}
+      ${nav('learn', t('learn'))}${nav('drills', t('drills'))}${nav('play', t('play'), !S.unlocked, t('coachL'))}${nav('online', t('online'))}${nav('profile', t('profile'))}${nav('settings', t('settings'))}
+      <div class="me"><img src="${FLAG_URL[langInfo(S.lang).flag]}" alt=""><div><small>${esc(S.nick)}</small><b id="sideElo" class="eloLive">${myElo()}</b></div></div>
       <button class="nav logout" data-logout="1">${svgIcon(P.logout)}<span>${esc(t('logout'))}</span></button>
       <div class="foot">Pieces: Cburnett, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · Flags: Wikimedia Commons</div>
     </aside><main><div class="view" id="view"></div></main></div>`;
@@ -2274,7 +2340,7 @@ function renderGamePanel() {
   document.getElementById('capTop').innerHTML = capturedHTML(game.color, game.state);
   document.getElementById('capBot').innerHTML = capturedHTML(game.color === 'w' ? 'b' : 'w', game.state);
   document.querySelectorAll('.myelo').forEach(e => e.textContent = myElo());
-  const se = document.getElementById('sideElo'); if (se) se.textContent = myElo();
+  document.querySelectorAll('.eloLive').forEach(se => { se.textContent = myElo(); });
   game.board.render();
   const wrap = document.getElementById('bw'), old = wrap.querySelector('.result');
   if (game.result && !old && !game.result.dismissed) {
@@ -2796,6 +2862,7 @@ function renderLanding() {
     </section>
     ${guests.length ? `<section class="devprofs"><h3>${esc(t('onDevice'))}</h3><div class="coaches profiles">${guests.map(id => { const p = DB.list[id], c = p.coach || { color: '#5d5b58', piece: 'wp' };
       return `<button class="coach" data-prof="${esc(id)}">${avatarHTML(Object.assign({}, c, { title: '' }), 60)}<span class="nm">${esc(p.nick || '—')}</span><span class="rt">Elo ${p.elo || '–'}</span></button>`; }).join('')}</div></section>` : ''}
+    ${siteFooter()}
   </div>`;
   document.documentElement.lang = S.lang || DB.lastLang || NAV_LANG;
   wireLangButton();
@@ -2820,7 +2887,7 @@ function renderAuth(mode) {
       ${up ? `<small class="lvlnote">${esc(t('pwHint'))}</small>` : ''}
       <div class="autherr hidden" id="aErr"></div>
       <button class="btn primary big" id="aGo" type="submit">${esc(t(up ? 'createAcc' : 'signIn'))}</button>
-      ${up ? `<p class="lvlnote" style="margin:0">${esc(t('syncNote'))}</p>` : ''}
+      ${up ? `<p class="lvlnote" style="margin:0">${esc(t('syncNote'))}</p><p class="lvlnote agree" style="margin:0">${agreeHTML()}</p>` : ''}
     </form>
     <button class="linkbtn" id="aSwap">${esc(t(up ? 'haveAcc' : 'noAcc'))}</button>`
     : `<div class="explain">${esc(t('accountsOnlySite', { url: SITE.replace('https://', '') }))}</div><a class="btn primary big" href="${SITE}" target="_blank" rel="noopener">${esc(t('openSite'))}</a>`}
@@ -2882,6 +2949,90 @@ function renderAuth(mode) {
   const st409 = () => { document.getElementById('aNickSt').innerHTML = nickHTML('bad'); nickOk = false; upd(); };
 }
 
+/* ===== Privacy policy (#privacy) and account deletion ===== */
+const CONTACT_EMAIL = 'chesslearn.official@gmail.com';
+const POLICY_DATE = { en: '9 December 2026', lv: '2026. gada 9. decembris' };
+const POLICY = {
+en: `<h1>Privacy Policy</h1><p class="pdate">Last updated: ${POLICY_DATE.en}</p>
+<p>ChessLearn (chesslearn.vecumniekukauss.com) is a chess learning website. This policy explains what data we keep, why, and how you can control it. We keep as little as possible: no email address, no real name, no advertising and no tracking.</p>
+<h2>1. Who is responsible</h2><p>ChessLearn is responsible for your data. Contact: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
+<h2>2. What we collect</h2>
+<ul><li><b>Account</b> (only if you sign up): your nickname and your password. The password is never stored as text – only a salted, one-way hash (PBKDF2-SHA256), so nobody, including us, can read it.</li>
+<li><b>Progress and settings</b>: language, level, chosen coach, Elo, XP, finished lessons, daily goal and game history. With an account this is saved on our server so it syncs between your devices.</li>
+<li><b>Sign-in session</b>: a random sign-in token stored in your browser and on the server. It expires after 180 days or when you sign out.</li>
+<li><b>Security</b>: the number of wrong password attempts for a nickname (to block password guessing for 10 minutes). It is deleted after a successful sign-in or within a day.</li>
+<li><b>Guest nicknames</b>: if you play without an account, your nickname and a random device code are stored so that every nickname stays unique.</li>
+<li><b>Online games</b>: your nickname, Elo and moves are sent to your opponent during the game. A finished game is deleted from the server one hour after it ends.</li></ul>
+<h2>3. Data on your device</h2><p>The site uses your browser's local storage to keep your profiles and progress on this device. We do not use cookies, analytics, advertising or tracking tools, and no data is sold or shared with advertisers.</p>
+<h2>4. Why we use the data (legal basis)</h2><p>To provide the service you ask for – lessons, saving progress and online games (performance of a contract), and to keep accounts safe (legitimate interest).</p>
+<h2>5. Who processes the data</h2><p>The site runs on <b>Cloudflare</b> (Cloudflare, Inc.), which hosts the website and stores the account data. Like any web host, Cloudflare processes your IP address to deliver the site and protect it against attacks. Cloudflare may process data outside the EU under standard contractual clauses.</p>
+<h2>6. How long we keep it</h2><p>Account data is kept until you delete your account. Online games: 1 hour after the end. Sign-in sessions: up to 180 days. Data in your browser stays until you sign out, delete the profile or clear site data.</p>
+<h2>7. Your rights</h2><p>You can see and change your data in the app (Profile and Settings), change your nickname, and <b>delete your account at any time in Settings → Account → Delete account</b>. This permanently removes your account and progress from the server. You also have the right to access, correct, delete, restrict or export your data and to object – write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>. You may also complain to a data protection authority (in Latvia: Datu valsts inspekcija, www.dvi.gov.lv).</p>
+<h2>8. Children</h2><p>ChessLearn is suitable for children. We do not ask for an email or real name – please choose a nickname that is not your full real name. If you are under 13, ask a parent or guardian before creating an account.</p>
+<h2>9. Changes</h2><p>If this policy changes, we will update the date at the top of this page.</p>`,
+lv: `<h1>Privātuma politika</h1><p class="pdate">Pēdējās izmaiņas: ${POLICY_DATE.lv}</p>
+<p>ChessLearn (chesslearn.vecumniekukauss.com) ir šaha mācību vietne. Šī politika izskaidro, kādus datus mēs glabājam, kāpēc un kā tu vari tos kontrolēt. Mēs glabājam pēc iespējas mazāk: nav e-pasta, nav īstā vārda, nav reklāmu un izsekošanas.</p>
+<h2>1. Kas ir atbildīgs</h2><p>Par taviem datiem atbild ChessLearn. Kontakti: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
+<h2>2. Ko mēs vācam</h2>
+<ul><li><b>Konts</b> (tikai, ja reģistrējies): segvārds un parole. Parole nekad netiek glabāta kā teksts – tikai vienvirziena šifrēts "hash" ar sāli (PBKDF2-SHA256), tāpēc neviens, arī mēs, to nevar izlasīt.</li>
+<li><b>Progress un iestatījumi</b>: valoda, līmenis, izvēlētais treneris, Elo, XP, pabeigtās nodarbības, dienas mērķis un spēļu vēsture. Ar kontu tie tiek glabāti mūsu serverī, lai sinhronizētos starp ierīcēm.</li>
+<li><b>Pieslēgšanās sesija</b>: nejaušs pieslēgšanās kods pārlūkā un serverī. Tas beidzas pēc 180 dienām vai izrakstoties.</li>
+<li><b>Drošība</b>: nepareizo paroles mēģinājumu skaits segvārdam (lai uz 10 minūtēm bloķētu paroles minēšanu). Tas tiek izdzēsts pēc veiksmīgas pieslēgšanās vai dienas laikā.</li>
+<li><b>Viesu segvārdi</b>: ja spēlē bez konta, segvārds un nejaušs ierīces kods tiek saglabāts, lai katrs segvārds būtu unikāls.</li>
+<li><b>Online spēles</b>: spēles laikā pretiniekam tiek nosūtīts tavs segvārds, Elo un gājieni. Pabeigta spēle tiek izdzēsta no servera stundu pēc beigām.</li></ul>
+<h2>3. Dati tavā ierīcē</h2><p>Vietne izmanto pārlūka lokālo krātuvi (local storage), lai glabātu profilus un progresu šajā ierīcē. Mēs neizmantojam sīkdatnes (cookies), analītiku, reklāmas vai izsekošanas rīkus, un dati netiek pārdoti vai nodoti reklāmdevējiem.</p>
+<h2>4. Kāpēc izmantojam datus (juridiskais pamats)</h2><p>Lai sniegtu pakalpojumu, ko tu izvēlies – nodarbības, progresa saglabāšanu un online spēles (līguma izpilde), un lai konti būtu drošībā (leģitīmās intereses).</p>
+<h2>5. Kas apstrādā datus</h2><p>Vietne darbojas uz <b>Cloudflare</b> (Cloudflare, Inc.), kas mitina vietni un glabā konta datus. Kā jebkurš mitinātājs, Cloudflare apstrādā tavu IP adresi, lai piegādātu vietni un aizsargātu to pret uzbrukumiem. Cloudflare var apstrādāt datus ārpus ES saskaņā ar standarta līguma klauzulām.</p>
+<h2>6. Cik ilgi glabājam</h2><p>Konta dati – līdz konta dzēšanai. Online spēles – 1 stundu pēc beigām. Pieslēgšanās sesijas – līdz 180 dienām. Dati pārlūkā – līdz izrakstīšanās, profila dzēšanai vai vietnes datu notīrīšanai.</p>
+<h2>7. Tavas tiesības</h2><p>Savus datus vari redzēt un mainīt lietotnē (Profils un Iestatījumi), mainīt segvārdu un <b>jebkurā brīdī dzēst kontu: Iestatījumi → Konts → Dzēst kontu</b>. Tas neatgriezeniski izdzēš kontu un progresu no servera. Tev ir arī tiesības piekļūt datiem, labot, dzēst, ierobežot vai saņemt tos un iebilst – raksti uz <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>. Vari arī iesniegt sūdzību Datu valsts inspekcijā (www.dvi.gov.lv).</p>
+<h2>8. Bērni</h2><p>ChessLearn ir piemērots bērniem. Mēs neprasām e-pastu vai īsto vārdu – lūdzu, izvēlies segvārdu, kas nav tavs pilnais īstais vārds. Ja tev ir mazāk par 13 gadiem, pirms konta izveides pajautā vecākiem vai aizbildnim.</p>
+<h2>9. Izmaiņas</h2><p>Ja politika mainīsies, atjaunosim datumu šīs lapas augšā.</p>`,
+};
+function showPrivacy() {
+  if (document.querySelector('.policy')) return;
+  const lang = S.lang || DB.lastLang || NAV_LANG, body = POLICY[lang] || POLICY.en, note = POLICY[lang] ? '' : t('policyLangNote');
+  const el = document.createElement('div'); el.className = 'policy';
+  el.innerHTML = `<div class="pbar">${logoHTML()}<button class="btn small" data-pclose="1">✕ ${esc(t('close'))}</button></div><article class="pdoc">${note ? `<p class="pnote">${esc(note)}</p>` : ''}${body}</article>`;
+  el.onclick = e => { if (e.target.closest('[data-pclose]')) closePrivacy(); };
+  document.body.appendChild(el); document.body.classList.add('noscroll'); el.querySelector('[data-pclose]').focus();
+  if (location.hash !== '#privacy') history.pushState(null, '', '#privacy');
+}
+function closePrivacy() {
+  const el = document.querySelector('.policy'); if (!el) return;
+  el.remove(); document.body.classList.remove('noscroll');
+  if (location.hash === '#privacy') history.replaceState(null, '', location.pathname + location.search);
+}
+window.addEventListener('popstate', () => { location.hash === '#privacy' ? showPrivacy() : closePrivacy(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePrivacy(); });
+document.addEventListener('click', e => { const a = e.target.closest('[data-privacy]'); if (a) { e.preventDefault(); showPrivacy(); } });
+const privacyLink = (txt) => `<a href="#privacy" data-privacy="1">${esc(txt || t('privacy'))}</a>`;
+const agreeHTML = () => esc(t('agreePolicy')).replace(/\[(.+?)\]/, (m, x) => `<a href="#privacy" data-privacy="1">${x}</a>`);
+const siteFooter = () => `<footer class="sitefoot">${LOGO_SVG}<span>© 2026 ChessLearn</span>${privacyLink()}<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></footer>`;
+
+function deleteAccount() {
+  modal(`<h2>${esc(t('deleteAcc'))}</h2><p>${esc(t('deleteQ'))}</p>
+    <div class="pwbox" style="margin:6px 0 4px"><input id="delPw" type="password" autocomplete="current-password" placeholder="${esc(t('password'))}"></div>
+    <div class="autherr hidden" id="delErr"></div>
+    <div class="btns"><button class="btn danger" id="delGo">${esc(t('deleteAcc'))}</button><button class="btn" data-m="no">${esc(t('cancel'))}</button></div>`);
+  const pw = document.getElementById('delPw'), go = document.getElementById('delGo'), err = document.getElementById('delErr');
+  pw.focus();
+  const run = async () => {
+    if (!pw.value) return; go.disabled = true; err.classList.add('hidden');
+    try {
+      const r = await fetch('/api/delete', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, authHdr()), body: JSON.stringify({ password: pw.value }) });
+      if (r.status === 401) { err.textContent = t('wrongLogin'); err.classList.remove('hidden'); go.disabled = false; return; }
+      if (!r.ok) throw 0;
+      document.querySelector('.modal')?.remove();
+      game.aiToken++; game.state = null; game.review = null; L = null; if (D) { D.token++; D = null; }
+      if (DB.current) delete DB.list[DB.current];
+      const lang = S.lang; DB.current = null; S = freshState(); DB.lastLang = lang; saveLocal(); view = 'learn'; survey = newSurvey('land'); render();
+      const n = document.createElement('div'); n.className = 'flash'; n.textContent = t('deleted'); document.body.appendChild(n); setTimeout(() => n.remove(), 2600);
+    } catch (e) { err.textContent = t('netErr'); err.classList.remove('hidden'); go.disabled = false; }
+  };
+  go.onclick = run; pw.onkeydown = e => { if (e.key === 'Enter') run(); };
+}
+if (location.hash === '#privacy') setTimeout(showPrivacy, 0);
+
 /* ===== Profile ===== */
 function renderProfile(v) {
   const hist = (S.eloHist || []).slice(-30);
@@ -2921,7 +3072,8 @@ function renderSettings(v) {
   v.innerHTML = `<div class="settings">
     <section><h2>${esc(t('account'))}</h2>${S.token
       ? `<div class="accok">${svgIcon(P.check, 20, '#58cc02')}<b>${esc(S.nick)}</b><span class="lvlnote">${esc(t('syncNote'))}</span></div>`
-      : `<p class="lvlnote" style="margin:0 0 12px">${esc(t('guestNote'))}</p><button class="btn small primary" data-act="upgrade">${esc(t('createAcc'))}</button>`}</section>
+      : `<p class="lvlnote" style="margin:0 0 12px">${esc(t('guestNote'))}</p><button class="btn small primary" data-act="upgrade">${esc(t('createAcc'))}</button>`}
+      <div class="accfoot">${privacyLink()}${S.token ? `<button class="btn small danger" data-act="delacc">${esc(t('deleteAcc'))}</button>` : ''}</div></section>
     <section><h2>${esc(t('nickL'))}</h2><div class="eloin" style="margin:0"><span class="nickbox" style="flex:1"><input id="snick" type="text" maxlength="20" value="${esc(S.nick)}" style="width:100%"><span id="snst"></span></span><button class="btn small primary" data-act="nick">${esc(t('saveL'))}</button></div></section>
     <section><h2>${esc(t('language'))}</h2><div class="langs">${LANGS.map(l => langCard(l, S.lang === l.code ? 'sel' : '')).join('')}</div></section>
     <section><h2>${esc(t('dailyGoal'))}</h2><div class="goals">${[10, 20, 30, 50].map(g => `<button data-goal="${g}" class="${S.goal === g ? 'sel' : ''}">${g} XP</button>`).join('')}</div></section>
@@ -2933,6 +3085,7 @@ function renderSettings(v) {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.lang) { if (document.querySelector('.picktoast')) return; pickLanguage(b.dataset.lang, b, () => { S.lang = b.dataset.lang; save(); render(); }); }
     else if (b.dataset.goal) { S.goal = +b.dataset.goal; save(); render(); }
+    else if (b.dataset.act === 'delacc') deleteAccount();
     else if (b.dataset.act === 'upgrade') { survey.step = 'signup'; survey.upgrade = true; renderSurvey(); }
     else if (b.dataset.act === 'nick') { saveNick(document.getElementById('snick').value, document.getElementById('snst'), b).then(ok => { if (ok) render(); }); }
     else if (b.dataset.level !== undefined) { S.level = +b.dataset.level; S.startUnit = Lessons.LEVEL_UNIT[S.level]; save(); game.state = null; render(); }
