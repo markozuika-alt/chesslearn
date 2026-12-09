@@ -3,7 +3,7 @@
 //   /api/lobby          WebSocket: matchmaking by Elo and time control
 //   /api/game/<id>      WebSocket: one live game (moves checked on the server, clocks, resign, draw)
 //   /api/nick           nickname check (GET) and claim (POST) – every nickname is unique for all players
-//   /api/signup|signin|me|save|rename|signout   accounts: nickname + password, progress saved on the server
+//   /api/signup|signin|me|save|rename|signout|delete   accounts: nickname + password, progress saved on the server
 import { DurableObject } from 'cloudflare:workers';
 import { Chess } from './engine.js';
 
@@ -11,6 +11,8 @@ const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const TIME_CONTROLS = [3, 5, 10];
 const ABANDON_MS = 40000;          // a player who disconnects this long loses
 const FIRST_MOVE_MS = 45000;       // white must make the first move in time or the game is cancelled
+const KEEP_ENDED_MS = 3600000;     // a finished game is deleted from the server one hour after it ends
+const SESSION_MS = 180 * 86400000; // sign-ins expire after 180 days
 
 export default {
   async fetch(req, env) {
@@ -22,7 +24,7 @@ export default {
       if (!/^[a-f0-9-]{36}$/.test(id)) return new Response('Bad game id', { status: 400 });
       return env.GAME.get(env.GAME.idFromName(id)).fetch(req);
     }
-    if (['/api/nick', '/api/signup', '/api/signin', '/api/me', '/api/save', '/api/rename', '/api/signout'].includes(url.pathname))
+    if (['/api/nick', '/api/signup', '/api/signin', '/api/me', '/api/save', '/api/rename', '/api/signout', '/api/delete'].includes(url.pathname))
       return env.NAMES.get(env.NAMES.idFromName('names')).fetch(req);
     if (url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });
     return env.ASSETS.fetch(req);
@@ -144,8 +146,8 @@ export class Game extends DurableObject {
     const g = this.g; if (g.result) return;
     const turn = g.fen.split(' ')[1];
     if (g.ucis.length) g.clocks[turn] = Math.max(0, g.clocks[turn] - (Date.now() - g.turnStart));
-    g.result = result; g.reason = reason; g.drawOffer = null;
-    await this.persist(); await this.ctx.storage.deleteAlarm();
+    g.result = result; g.reason = reason; g.drawOffer = null; g.endedAt = Date.now();
+    await this.persist(); await this.ctx.storage.setAlarm(Date.now() + KEEP_ENDED_MS); // finished games are erased after an hour
     this.broadcast({ t: 'end', result, reason, clocks: g.clocks });
   }
   // Checks the clock and disconnects; returns true if the game ended
@@ -167,7 +169,12 @@ export class Game extends DurableObject {
     for (const c of ['w', 'b']) if (g.gone[c]) times.push(g.gone[c] + ABANDON_MS);
     await this.ctx.storage.setAlarm(Math.min(...times) + 50);
   }
-  async alarm() { await this.load(); if (!(await this.checkTime())) await this.schedule(); }
+  async alarm() {
+    await this.load();
+    if (!this.g || (this.g.result && Date.now() - (this.g.endedAt || 0) >= KEEP_ENDED_MS - 1000)) { this.g = null; await this.ctx.storage.deleteAll(); return; }
+    if (this.g.result) { await this.ctx.storage.setAlarm(this.g.endedAt + KEEP_ENDED_MS); return; }
+    if (!(await this.checkTime())) await this.schedule();
+  }
 
   async webSocketMessage(ws, raw) {
     let msg; try { msg = JSON.parse(raw); } catch (e) { return; }
@@ -246,8 +253,9 @@ export class Names extends DurableObject {
   user(req) {
     const tok = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
     if (!tok) return null;
-    const s = this.row('SELECT key FROM sessions WHERE token = ?', tok);
+    const s = this.row('SELECT key, created FROM sessions WHERE token = ?', tok);
     if (!s) return null;
+    if (Date.now() - s.created > SESSION_MS) { this.exec('DELETE FROM sessions WHERE token = ?', tok); return null; }
     const u = this.row('SELECT * FROM users WHERE key = ?', s.key);
     return u ? Object.assign(u, { token: tok }) : null;
   }
@@ -283,6 +291,7 @@ export class Names extends DurableObject {
     }
 
     if (p === '/api/signin') {
+      this.exec('DELETE FROM sessions WHERE created < ?', now - SESSION_MS); this.exec('DELETE FROM fails WHERE ts < ?', now - 86400000);
       const key = nickKey(d.nick), pw = String(d.password || '');
       const f = this.row('SELECT n, ts FROM fails WHERE key = ?', key);
       if (f && f.n >= 8 && now - f.ts < 10 * 60000) return json({ error: 'locked' }, 429); // too many wrong passwords: wait 10 min
@@ -318,6 +327,14 @@ export class Names extends DurableObject {
         this.exec('UPDATE sessions SET key = ? WHERE key = ?', key, u.key);
       } else this.exec('UPDATE users SET nick = ? WHERE key = ?', nick, key);
       return json({ ok: true, nick });
+    }
+    if (p === '/api/delete') { // delete the account and everything stored for it; needs the password again
+      const [, iter, salt, hash] = u.pw.split('$');
+      const got = await hashPassword(String(d.password || ''), unb64(salt), +iter), want = unb64(hash);
+      if (!(got.length === want.length && crypto.subtle.timingSafeEqual(got, want))) return json({ error: 'wrong' }, 401);
+      this.exec('DELETE FROM sessions WHERE key = ?', u.key); this.exec('DELETE FROM users WHERE key = ?', u.key);
+      this.exec('DELETE FROM names WHERE key = ?', u.key); this.exec('DELETE FROM fails WHERE key = ?', u.key);
+      return json({ ok: true });
     }
     if (p === '/api/signout') { this.exec('DELETE FROM sessions WHERE token = ?', u.token); return json({ ok: true }); }
     return json({ error: 'not found' }, 404);
